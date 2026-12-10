@@ -1,5 +1,7 @@
 # ひといき聖書 未投稿の一覧（順番つき・2026-11-15 全面改良版）
 
+**最新の投稿一覧は claude/hitoiki_ready.md（2026-12-10 v2に作り直し済み・47本）。下の「Bufferの下書き」の曜日・中身は古いので、そちらを見る。**
+
 使い方（2026-12-04から）：レン（Claude）がBuffer経由でインスタに予約・投稿する。パソコンはいらない。
 - 動画・画像の置き場：GitHub `mcwith-crypto/hitoiki-media`（公開）。動画は v/、画像は img/。Bufferはここの raw.githubusercontent.com のURLから読みこむ。
 - Buffer：組織「My organization」、インスタのチャンネル ch_rist_is_all（ビジネス・自動投稿）。無料プランなので予約は同時に10本まで。
