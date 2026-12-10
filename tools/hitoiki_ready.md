@@ -6,6 +6,7 @@
 - 画像：GitHub `mcwith-crypto/hitoiki-media` の img2/（スワイプ投稿は1本7枚）、動画：v2/（8秒）。
 - 一覧画像：preview/ にある（cars.png＝聖書のことば、study1/2.png＝まなび、loops.png＝8秒動画）。
 - 作るプログラム：tools/v2/render2.py（画像）、loop3.py（8秒動画）、データは study2.json・cars_all.json・loops_all.json・para.json（やさしく言うと）。
+- 世界向け（12/11）：59本すべての投稿文の最後に、線で区切って短い英語（🌿 In English＋英語の聖書ことば KJV）を追加済み。日本語が先、画像は日本語のまま。データ：tools/v2/en.py・en_edits.json。
 - v2で直したこと：表紙を濃い色＋大きな字に／文語訳に「やさしく言うと」をつけた／まとめ画面を追加／最後に保存・送る・フォローとコメントのさそい／まなびは次回予告つき。
 
 | No | 日時 | 種類 | 中身 | ファイル | Buffer ID |
