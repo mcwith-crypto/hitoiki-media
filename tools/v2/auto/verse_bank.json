@@ -1,0 +1,378 @@
+{
+ "note": "足立さんと確認済み（文語訳の原文で照合ずみ）の聖句だけ。自動で作る投稿はここにある聖句だけを使う。新しい聖句を足すのは足立さんのOKか、原文確認が取れたときだけ。",
+ "verses": [
+  {
+   "src": "ピリピ人への書 4章13節",
+   "bungo": [
+    "「我を強くし給ふ者によりて、凡ての事をなし得るなり。」"
+   ],
+   "used_in": [
+    "h1",
+    "h20",
+    "c2"
+   ],
+   "para": "強くしてくださる方によって、\nどんなことでもできる。",
+   "kjv": "I can do all things through Christ which strengtheneth me.",
+   "kjv_ref": "Philippians 4:13"
+  },
+  {
+   "src": "マタイによる福音書 28章20節",
+   "bungo": [
+    "「視よ、我は世の終まで常に汝らと偕に在るなり。」"
+   ],
+   "used_in": [
+    "h2",
+    "p10",
+    "c4",
+    "c6"
+   ],
+   "para": "世の終わりまで、\nいつもあなたといっしょにいる。",
+   "kjv": "Lo, I am with you alway, even unto the end of the world.",
+   "kjv_ref": "Matthew 28:20"
+  },
+  {
+   "src": "ヨハネによる福音書 16章33節",
+   "bungo": [
+    "「なんぢら世にありては患難あり、されど雄々しかれ。我すでに世に勝てり。」"
+   ],
+   "used_in": [
+    "h3",
+    "c5"
+   ],
+   "para": "つらいことはある。でも勇気を。\nわたしはもう、世に勝っている。",
+   "kjv": "In the world ye shall have tribulation: but be of good cheer; I have overcome the world.",
+   "kjv_ref": "John 16:33"
+  },
+  {
+   "src": "ヨハネの第一の書 4章18節",
+   "bungo": [
+    "「愛には懼なし、全き愛は懼を除く。」"
+   ],
+   "used_in": [
+    "h4"
+   ],
+   "para": "愛には、おそれがない。\n完全な愛は、おそれを追い出す。",
+   "kjv": "There is no fear in love; but perfect love casteth out fear.",
+   "kjv_ref": "1 John 4:18"
+  },
+  {
+   "src": "ヨシュア記 1章9節",
+   "bungo": [
+    "「心を強くし且勇め。」"
+   ],
+   "used_in": [
+    "h5",
+    "c5",
+    "c8"
+   ],
+   "para": "強く、勇気を持ちなさい。",
+   "kjv": "Be strong and of a good courage.",
+   "kjv_ref": "Joshua 1:9"
+  },
+  {
+   "src": "エレミヤ哀歌 3章23節",
+   "bungo": [
+    "「是は朝ごとに新なり。」"
+   ],
+   "used_in": [
+    "h6",
+    "c5",
+    "c8"
+   ],
+   "para": "神さまのやさしさは、\n毎朝あたらしい。",
+   "kjv": "They are new every morning: great is thy faithfulness.",
+   "kjv_ref": "Lamentations 3:23"
+  },
+  {
+   "src": "ヘブル人への書 13章5節",
+   "bungo": [
+    "「我いかで汝を去り、いかで汝を棄てんや。」"
+   ],
+   "used_in": [
+    "h7"
+   ],
+   "para": "わたしは決して、あなたを離れない。\n決して、見捨てない。",
+   "kjv": "I will never leave thee, nor forsake thee.",
+   "kjv_ref": "Hebrews 13:5"
+  },
+  {
+   "src": "ヨハネによる福音書 14章27節",
+   "bungo": [
+    "「我なんぢらに平安を遺す、……汝ら心を騒がすな、また懼るな。」"
+   ],
+   "used_in": [
+    "h8",
+    "p01",
+    "c4"
+   ],
+   "para": "平安をあげよう。\n心をさわがせず、こわがらないで。",
+   "kjv": "Let not your heart be troubled, neither let it be afraid.",
+   "kjv_ref": "John 14:27"
+  },
+  {
+   "src": "ヨハネによる福音書 3章16節",
+   "bungo": [
+    "「それ神はその獨子を賜ふほどに世を愛し給へり」"
+   ],
+   "used_in": [
+    "h9",
+    "c6"
+   ],
+   "para": "神さまは、ひとり子をあたえるほど\nこの世界を愛した。",
+   "kjv": "For God so loved the world, that he gave his only begotten Son.",
+   "kjv_ref": "John 3:16"
+  },
+  {
+   "src": "マタイによる福音書 11章28節",
+   "bungo": [
+    "「凡て労する者・重荷を負ふ者、われに来れ、われ汝らを休ません。」"
+   ],
+   "used_in": [
+    "h10",
+    "p02",
+    "c6",
+    "c7"
+   ],
+   "para": "つかれている人は、わたしのところへ。\n休ませてあげよう。",
+   "kjv": "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
+   "kjv_ref": "Matthew 11:28"
+  },
+  {
+   "src": "コリント人への前の書 13章4節",
+   "bungo": [
+    "「愛は寛容にして慈悲あり。」"
+   ],
+   "used_in": [
+    "h11",
+    "c3"
+   ],
+   "para": "愛は、がまん強く、\nやさしいもの。",
+   "kjv": "Charity [love] suffereth long, and is kind.",
+   "kjv_ref": "1 Corinthians 13:4"
+  },
+  {
+   "src": "ロマ人への書 8章28節",
+   "bungo": [
+    "「凡てのこと相働きて益となるを我らは知る。」"
+   ],
+   "used_in": [
+    "h12",
+    "c3",
+    "c7"
+   ],
+   "para": "すべてのことがつながって、\n良いものになっていく。",
+   "kjv": "And we know that all things work together for good to them that love God.",
+   "kjv_ref": "Romans 8:28"
+  },
+  {
+   "src": "マルコによる福音書 6章31節",
+   "bungo": [
+    "「……寂しき処に、いざ来りて暫し息へ。」",
+    "「なんぢら人を避け、寂しき処に、いざ来りて暫し息へ。」"
+   ],
+   "used_in": [
+    "h13",
+    "p05",
+    "c9"
+   ],
+   "para": "静かなところで、\nしばらく休みなさい。",
+   "kjv": "Come ye yourselves apart into a desert place, and rest a while.",
+   "kjv_ref": "Mark 6:31"
+  },
+  {
+   "src": "伝道之書 3章1節",
+   "bungo": [
+    "「天が下の万の事には期あり、万の事務には時あり。」"
+   ],
+   "used_in": [
+    "h14",
+    "c3",
+    "c8"
+   ],
+   "para": "すべてのことには、\nちょうどいい時がある。",
+   "kjv": "To every thing there is a season, and a time to every purpose under the heaven.",
+   "kjv_ref": "Ecclesiastes 3:1"
+  },
+  {
+   "src": "コリント人への後の書 5章17節",
+   "bungo": [
+    "「古きは既に過ぎ去り、視よ、新しくなりたり。」",
+    "「人もしキリストに在らば新に造られたる者なり、古きは既に過ぎ去り、視よ、新しくなりたり。」"
+   ],
+   "used_in": [
+    "h15",
+    "c8"
+   ],
+   "para": "キリストにある人は、新しい人。\n古いものは過ぎ去った。",
+   "kjv": "Old things are passed away; behold, all things are become new.",
+   "kjv_ref": "2 Corinthians 5:17"
+  },
+  {
+   "src": "マタイによる福音書 6章34節",
+   "bungo": [
+    "「明日のことを思ひ煩ふな。」"
+   ],
+   "used_in": [
+    "h16",
+    "p03"
+   ],
+   "para": "明日のことを、\n心配しすぎなくていい。",
+   "kjv": "Take therefore no thought for the morrow.",
+   "kjv_ref": "Matthew 6:34"
+  },
+  {
+   "src": "詩篇 30篇5節",
+   "bungo": [
+    "「夜はよもすがら泣きかなしむとも、朝にはよろこびうたはん。」"
+   ],
+   "used_in": [
+    "h17"
+   ],
+   "para": "夜通し泣いても、\n朝には、よろこびがくる。",
+   "kjv": "Weeping may endure for a night, but joy cometh in the morning.",
+   "kjv_ref": "Psalm 30:5"
+  },
+  {
+   "src": "エレミヤ哀歌 3章22〜23節",
+   "bungo": [
+    "「その憐憫の尽ざるによる。是は朝ごとに新なり。」"
+   ],
+   "used_in": [
+    "h18"
+   ],
+   "para": "神さまのやさしさは、なくならない。\n毎朝、あたらしい。",
+   "kjv": "His compassions fail not. They are new every morning.",
+   "kjv_ref": "Lamentations 3:22-23"
+  },
+  {
+   "src": "詩篇 139篇14節",
+   "bungo": [
+    "「われは畏るべく奇しくつくられたり。」"
+   ],
+   "used_in": [
+    "h19",
+    "c3"
+   ],
+   "para": "わたしは、おどろくほど\nすばらしくつくられた。",
+   "kjv": "I will praise thee; for I am fearfully and wonderfully made.",
+   "kjv_ref": "Psalm 139:14"
+  },
+  {
+   "src": "マタイによる福音書 6章26節",
+   "bungo": [
+    "「空の鳥を見よ、……汝らは之よりも遥に優るる者ならずや。」"
+   ],
+   "used_in": [
+    "p04",
+    "c2",
+    "c7"
+   ],
+   "para": "空の鳥を見てごらん。\nあなたは、鳥よりずっと大切。",
+   "kjv": "Behold the fowls of the air... Are ye not much better than they?",
+   "kjv_ref": "Matthew 6:26"
+  },
+  {
+   "src": "コリント人への後の書 12章9節",
+   "bungo": [
+    "「わが恩恵なんぢに足れり、わが能力は弱きうちに全うせらるればなり。」",
+    "「わが恩恵なんぢに足れり。」"
+   ],
+   "used_in": [
+    "p06",
+    "c2",
+    "c7"
+   ],
+   "para": "わたしの恵みは、\nあなたに十分。",
+   "kjv": "My grace is sufficient for thee: for my strength is made perfect in weakness.",
+   "kjv_ref": "2 Corinthians 12:9"
+  },
+  {
+   "src": "ピリピ人への書 4章6節",
+   "bungo": [
+    "「何事をも思ひ煩ふな、ただ事ごとに祈をなし、願をなし、感謝して汝らの求を神に告げよ。」",
+    "「何事をも思ひ煩ふな、……汝らの求を神に告げよ。」"
+   ],
+   "used_in": [
+    "p07",
+    "c4",
+    "c9"
+   ],
+   "para": "思いわずらわないで。\nなんでも神さまに打ち明けよう。",
+   "kjv": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",
+   "kjv_ref": "Philippians 4:6"
+  },
+  {
+   "src": "ペテロの前の書 5章7節",
+   "bungo": [
+    "「汝らの思ひ煩ひを凡て神に委ねよ、神なんぢらの為に慮ぱかり給へばなり。」"
+   ],
+   "used_in": [
+    "p08",
+    "c4"
+   ],
+   "para": "心配ごとは、全部まかせていい。\n神さまが心にかけてくれるから。",
+   "kjv": "Casting all your care upon him; for he careth for you.",
+   "kjv_ref": "1 Peter 5:7"
+  },
+  {
+   "src": "詩篇 46篇10節",
+   "bungo": [
+    "「汝等しづまりて我の神たるをしれ。」"
+   ],
+   "used_in": [
+    "p09"
+   ],
+   "para": "手をとめて、静かにして、\nわたしが神であることを知りなさい。",
+   "kjv": "Be still, and know that I am God.",
+   "kjv_ref": "Psalm 46:10"
+  },
+  {
+   "src": "詩篇 46篇1節",
+   "bungo": [
+    "「神はわれらの避所また力なり。」"
+   ],
+   "used_in": [
+    "c2"
+   ],
+   "para": "神さまは、わたしたちの\n逃げ場であり、力。",
+   "kjv": "God is our refuge and strength, a very present help in trouble.",
+   "kjv_ref": "Psalm 46:1"
+  },
+  {
+   "src": "マタイによる福音書 7章7節",
+   "bungo": [
+    "「求めよ、さらば与へられん。」"
+   ],
+   "used_in": [
+    "c5"
+   ],
+   "para": "求めなさい。\nそうすれば、あたえられる。",
+   "kjv": "They are new every morning: great is thy faithfulness.",
+   "kjv_ref": "Lamentations 3:23"
+  },
+  {
+   "src": "マタイによる福音書 11章30節",
+   "bungo": [
+    "「わが軛は易く、わが荷は軽ければなり。」"
+   ],
+   "used_in": [
+    "c9"
+   ],
+   "para": "わたしといっしょに担えば、\n荷物は軽くなる。",
+   "kjv": "For my yoke is easy, and my burden is light.",
+   "kjv_ref": "Matthew 11:30"
+  },
+  {
+   "src": "詩篇 121篇1節",
+   "bungo": [
+    "「われ山にむかひて目をあぐ、わが扶助はいづこよりきたるや。」"
+   ],
+   "used_in": [
+    "c9"
+   ],
+   "para": "山を見上げる。\n助けは、どこから来るのだろう。",
+   "kjv": "For my yoke is easy, and my burden is light.",
+   "kjv_ref": "Matthew 11:30"
+  }
+ ]
+}
