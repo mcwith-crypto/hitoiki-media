@@ -115,3 +115,8 @@
 - ヨハネ15:13、ヨハネ13:34、マタイ28:6（studybible.info）、ピリピ1:6、コリント後4:16、コリント後4:9（truechristian.church japbungo＝大正改訳）。どれも原文と一字ずつ照らし、旧字は新字に直した。これで45節。
 - マタイ7:7 の英語（kjv）が哀歌3:23 の英語になっていたのを直した（投稿文には使われていなかった）。
 - 原文確認に使えるサイト：studybible.info の Japanese(i)、truechristian.church/scriptures/japbungo/（新約は大正改訳）。WebFetch は検索結果に出たURLしか開けないので、まず WebSearch する。
+
+## 13. アニメーション動画（2026-12-26 追加）
+- 作り方：`tools/anim/noah/`（voice.py で声 → render.py で絵 → つないで声をのせる）。縦1080x1920・30fps・日本語字幕＋小さく英語。
+- **足立さんの希望：アニメ動画は1.5倍速がふつう**。できあがった動画を `setpts=PTS/1.5` と `atempo=1.5` で1.5倍にしてから出す。
+- 声つきなので投稿文に「※音声はAIの読み上げです」、isAiGenerated=true。
