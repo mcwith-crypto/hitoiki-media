@@ -225,7 +225,7 @@ def run_study(nums):
 PARA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "para.json")))
 
 def car_theme(k):
-    return THEMES["xmas"] if k == "c6" else THEMES["newyear"] if k == "c8" else THEMES["verse"]
+    return THEMES["xmas"] if k == "c6" else THEMES["newyear"] if k in ("c8", "c16") else THEMES["verse"]
 
 def car_cover(k, c, T):
     im, dr = new(T["dark"]); deco_circles(dr, T)

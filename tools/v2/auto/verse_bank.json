@@ -494,6 +494,39 @@
    "kjv": "I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live.",
    "kjv_ref": "John 11:25",
    "checked": "2026-12-25 studybible.info Japanese(i)（文語訳/大正改訳）で原文確認。旧字は新字に直した。"
+  },
+  {
+   "src": "ヨハネによる福音書 15章13節",
+   "bungo": [
+    "「人その友のために己の生命を棄つる、之より大なる愛はなし。」"
+   ],
+   "used_in": [],
+   "para": "友だちのために\nいのちをすてること。\nこれより大きな愛はない。",
+   "kjv": "Greater love hath no man than this, that a man lay down his life for his friends.",
+   "kjv_ref": "John 15:13",
+   "checked": "2026-12-25 studybible.info Japanese(i)（文語訳）で原文確認。旧字は新字に直した。"
+  },
+  {
+   "src": "ヨハネによる福音書 13章34節",
+   "bungo": [
+    "「われ新しき誡命を汝らに与ふ、なんぢら相愛すべし。わが汝らを愛せしごとく、汝らも相愛すべし。」"
+   ],
+   "used_in": [],
+   "para": "わたしがあなたたちを愛したように、\nあなたたちも愛しあいなさい。",
+   "kjv": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
+   "kjv_ref": "John 13:34",
+   "checked": "2026-12-25 studybible.info Japanese(i)（文語訳）で原文確認。旧字は新字に直した。"
+  },
+  {
+   "src": "マタイによる福音書 28章6節",
+   "bungo": [
+    "「此処には在さず、その言へる如く甦へり給へり。」"
+   ],
+   "used_in": [],
+   "para": "ここにはいない。\n言っていたとおり、\nよみがえったのだ。",
+   "kjv": "He is not here: for he is risen, as he said.",
+   "kjv_ref": "Matthew 28:6",
+   "checked": "2026-12-25 studybible.info Japanese(i)（文語訳）で原文確認。旧字は新字に直した。"
   }
  ]
 }
