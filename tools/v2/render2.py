@@ -196,7 +196,11 @@ def study_cta(x, T, nxt):
     y = cta_rows(dr, T, ["保存して、あとで見返す", "気になる人に、送ってあげる", "フォローで、毎日ひとつ学べる"], y + 50)
     by = y + 20
     dr.rounded_rectangle((90, by, W - 90, by + 150), radius=30, outline=T["pop"], width=4)
-    if nxt:
+    if x.get("next"):
+        lab, t = x["next"]
+        dr.text((126, by + 22), lab, font=F(BOLD, 32), fill=T["pop"])
+        dr.text((126, by + 70), t, font=fit(dr, [t], BLACK, 50, 820), fill=CREAM)
+    elif nxt:
         dr.text((126, by + 22), f"次回のまなび　No.{nxt['n']:02d}", font=F(BOLD, 32), fill=T["pop"])
         t = nxt["q"].replace("\n", ""); dr.text((126, by + 70), t, font=fit(dr, [t], BLACK, 50, 820), fill=CREAM)
     else:

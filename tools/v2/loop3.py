@@ -53,14 +53,16 @@ def frame_b(x, T):
         ww = dr.textlength(s, font=pf); dr.text(((W - ww) / 2, y), s, font=pf, fill=R.INK); y += pf.size * 1.55
     ml = x["para"].split("\n"); mf = R.fit(dr, ml, R.BLACK, 64, 860); mh = len(ml) * mf.size * 1.42
     my = max(y + 80, 1330 - mh)
-    dr.rounded_rectangle((90, my - 44, W - 90, my + mh + 30), radius=40, fill=T["light"])
+    box_bottom = my + mh + 30
+    dr.rounded_rectangle((90, my - 44, W - 90, box_bottom), radius=40, fill=T["light"])
     for s in ml:
         ww = dr.textlength(s, font=mf); dr.text(((W - ww) / 2, my), s, font=mf, fill=T["dark"]); my += mf.size * 1.42
-    cl = x["cta"].split("\n"); cf = R.F(R.MED, 40); cy = 1460
+    cl = x["cta"].split("\n"); cf = R.F(R.MED, 40); cy = max(1460, int(box_bottom + 44))
     for s in cl:
         ww = dr.textlength(s, font=cf); dr.text(((W - ww) / 2, cy), s, font=cf, fill=R.SUB); cy += 58
-    R.sprout(dr, W // 2 - 130, 1632, 0.6, T["acc"], T["soft"])
-    s = "ひといき聖書"; f = R.F(R.BOLD, 40); dr.text((W // 2 - 90, 1600), s, font=f, fill=T["acc"])
+    ly = max(1600, cy + 24)
+    R.sprout(dr, W // 2 - 130, ly + 32, 0.6, T["acc"], T["soft"])
+    s = "ひといき聖書"; f = R.F(R.BOLD, 40); dr.text((W // 2 - 90, ly), s, font=f, fill=T["acc"])
     return im
 
 def build(x):
