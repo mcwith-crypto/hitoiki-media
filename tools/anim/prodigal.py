@@ -138,4 +138,4 @@ SCENES = [
 ]
 
 if __name__ == "__main__":
-    run(SLUG, TITLE, SCENES, END)
+    run(SLUG, TITLE, SCENES, END, None, 3)

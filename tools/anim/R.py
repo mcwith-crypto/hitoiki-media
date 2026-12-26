@@ -32,7 +32,8 @@ def mix(c1, c2, t): return tuple(lerp(a, b, t) for a, b in zip(c1, c2))
 
 # ---------------- 基本の形 ----------------
 def stroke_fill(c, fill, lw=6, stroke=True):
-    c.set_source_rgb(*fill)
+    if isinstance(fill, cairo.Pattern): c.set_source(fill)
+    else: c.set_source_rgb(*fill)
     if stroke:
         c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
     else:
@@ -131,6 +132,8 @@ def ark(c, x, y, s=1.0, rot=0.0, build=1.0, door=False, windows=None, t=0):
 # ---------------- 人と動物 ----------------
 def person(c, x, y, s, robe, beard=False, t=0, walk=False, arm=0.0, hammer=False, hair=None, sad=False):
     bob = abs(math.sin(t * 7)) * 6 if walk else 0
+    c.save(); c.translate(x, y); c.scale(s, s); c.save(); c.scale(1, 0.2); c.new_path(); c.arc(0, 0, 58, 0, 2 * math.pi); c.restore()
+    c.set_source_rgba(0, 0, 0, 0.12); c.fill(); c.restore()
     c.save(); c.translate(x, y - bob); c.scale(s, s)
     # からだ（ローブ）
     c.new_path(); c.move_to(-48, 0); c.line_to(48, 0); c.curve_to(44, -70, 34, -120, 0, -125); c.curve_to(-34, -120, -44, -70, -48, 0); c.close_path()
@@ -253,22 +256,30 @@ def head_eleph(c, x, y, s, t):
     circle(c, x, y, 19 * s, hexc("B8C4CC"), 3); eye(c, x - 7 * s, y - 3 * s, 2.5); eye(c, x + 7 * s, y - 3 * s, 2.5)
 
 
-def dove(c, x, y, s, t, branch=False, flap=True, face_left=False):
+def dove(c, x, y, s, t, branch=False, flap=True, face_left=False, col=None, item=None):
+    body = col or (1, 1, 1); wing = col or hexc("EEF2F4"); beak = hexc("3A3A3A") if col else hexc("F2A65A")
     c.save(); c.translate(x, y); c.scale(-s if face_left else s, s)
-    ellipse(c, 0, 0, 44, 26, (1, 1, 1), 5)
-    c.new_path(); c.move_to(-36, -4); c.line_to(-68, -18); c.line_to(-62, 10); c.close_path(); stroke_fill(c, (1, 1, 1), 5)
+    ellipse(c, 0, 0, 44, 26, body, 5)
+    c.new_path(); c.move_to(-36, -4); c.line_to(-68, -18); c.line_to(-62, 10); c.close_path(); stroke_fill(c, body, 5)
     a = math.sin(t * 14) * 0.7 if flap else 0.2
     c.save(); c.translate(-6, -10); c.rotate(-0.4 + a)
-    c.new_path(); c.move_to(0, 0); c.curve_to(-10, -50, -40, -64, -46, -60); c.curve_to(-30, -30, -18, -8, 0, 0); c.close_path(); stroke_fill(c, hexc("EEF2F4"), 5)
+    c.new_path(); c.move_to(0, 0); c.curve_to(-10, -50, -40, -64, -46, -60); c.curve_to(-30, -30, -18, -8, 0, 0); c.close_path(); stroke_fill(c, wing, 5)
     c.restore()
-    circle(c, 38, -14, 20, (1, 1, 1), 5)
-    c.new_path(); c.move_to(55, -18); c.line_to(72, -12); c.line_to(55, -6); c.close_path(); stroke_fill(c, hexc("F2A65A"), 4)
-    eye(c, 42, -18, 3.5)
+    circle(c, 38, -14, 20, body, 5)
+    c.new_path(); c.move_to(55, -18); c.line_to(72, -12); c.line_to(55, -6); c.close_path(); stroke_fill(c, beak, 4)
+    if col:
+        circle(c, 42, -18, 5, (1, 1, 1), 0, False); circle(c, 43, -18, 2.6, INK, 0, False)
+    else:
+        eye(c, 42, -18, 3.5)
     if branch:
         c.set_source_rgb(*hexc("5E7A3A")); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.new_path(); c.move_to(66, -10); c.curve_to(80, -4, 96, -2, 112, -12); c.stroke()
         for lx, ly, r in [(80, -14, -0.6), (92, 0, 0.5), (104, -20, -0.7), (112, -4, 0.4)]:
             ellipse(c, lx, ly, 11, 5, hexc("8DB255"), 0, False, rot=r)
+    if item == "bread":
+        ellipse(c, 84, -6, 22, 13, hexc("D9A35F"), 4)
+        c.set_source_rgb(*hexc("B07A3A")); c.set_line_width(3)
+        for dx in (-8, 2, 12): c.new_path(); c.move_to(84 + dx, -14); c.line_to(80 + dx, 0); c.stroke()
     c.restore()
 
 

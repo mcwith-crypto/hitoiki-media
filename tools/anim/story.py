@@ -21,14 +21,16 @@ TALK = 1.1            # しゃべる速さ（12/26 足立さん「もっとテ�
 def caption_box(c, jp, en, t, marks):
     idx = 0 if t < marks[0] + 0.15 else 1
     line = jp[idx]
-    start = 0.35 if idx == 0 else marks[0] + 0.15
+    start = -0.25 if idx == 0 else marks[0] + 0.15
     a = ease((t - start) / 0.25)
     n = line.count("\n") + 1
     bh = 60 + n * 74 + 56
     y0 = 1330
     c.save(); rrect(c, 70, y0, W - 140, bh, 36); c.set_source_rgba(1, 1, 1, 0.9); c.fill(); c.restore()
     text_c(c, line, W / 2, y0 + 88 + (1 - a) * 12, 56, INK, alpha=a)
-    text_c(c, en, W / 2, y0 + bh - 34, 28, hexc("5C554C"), cairo.FONT_WEIGHT_NORMAL)
+    c.select_font_face(R.JP, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(28)
+    ew = c.text_extents(en)[4]; es = 28 if ew < 880 else max(20, 28 * 880 / ew)
+    text_c(c, en, W / 2, y0 + bh - 34, es, hexc("5C554C"), cairo.FONT_WEIGHT_NORMAL)
 
 
 def header_pill(c, title):
@@ -51,6 +53,7 @@ def endcard(c, t, d, big, src, start):
     ellipse(c, -16, -16, 18, 10, hexc("BFD9A8"), 0, False, rot=0.3); ellipse(c, 16, -22, 18, 10, hexc("F3D36B"), 0, False, rot=-0.3)
     c.restore()
     text_c(c, "ひといき聖書", W / 2 + 20, 1336, 44, GREEN, 'black', alpha=a)
+    text_c(c, "次は、どのお話がいい？\nコメントで教えてね", W / 2, 1480, 34, hexc("5C554C"), cairo.FONT_WEIGHT_NORMAL, alpha=a)
     return a > 0.5
 
 
@@ -75,39 +78,74 @@ def make_voice(SCENES):
     print("合計", round(sum(x["dur"] for x in info.values()) / SPEED, 1), "秒（1.5倍速）")
 
 
-def draw(s, t, d, m, surf, TITLE, END):
+def pop(t, t0=0.0, dur=0.28):
+    """ぽんっと出る大きさ（1.25→1.0）"""
+    k = ease((t - t0) / dur)
+    return lerp(1.25, 1.0, k), k
+
+
+def hook_banner(c, text, t):
+    sc, k = pop(t, 0.0, 0.25)
+    c.select_font_face(R.JP + " Black", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(58)
+    lines = text.split("\n"); w = max(c.text_extents(l)[4] for l in lines) + 90; h = len(lines) * 78 + 44
+    c.save(); c.translate(W / 2, 330 + h / 2); c.scale(sc, sc); c.rotate(-0.02)
+    rrect(c, -w / 2, -h / 2, w, h, 26); c.set_source_rgb(*hexc("F3D36B")); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+    c.restore()
+    c.save(); c.translate(W / 2, 330 + h / 2); c.scale(sc, sc); c.rotate(-0.02); c.translate(-W / 2, -(330 + h / 2))
+    text_c(c, text, W / 2, 330 + 22 + 58, 58, INK, 'black')
+    c.restore()
+
+
+def vignette(c):
+    g = cairo.RadialGradient(W / 2, H * 0.42, H * 0.3, W / 2, H * 0.42, H * 0.8)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0.1, 0.08, 0.05, 0.22)
+    c.set_source(g); c.paint()
+
+
+def progress(c, p):
+    rrect(c, 90, 168, W - 180, 10, 5); c.set_source_rgba(1, 1, 1, 0.6); c.fill()
+    if p > 0.01:
+        rrect(c, 90, 168, (W - 180) * min(1, p), 10, 5); c.set_source_rgb(*hexc("E3A04B")); c.fill()
+
+
+def draw(s, t, d, m, surf, TITLE, END, prog=None, hook=None):
     c = cairo.Context(surf); c.set_line_join(cairo.LINE_JOIN_ROUND)
-    z = 1.0 + 0.035 * (t / d)
+    z = 1.0 + 0.05 * (t / d)
     c.save(); c.translate(W / 2, H * 0.45); c.scale(z, z); c.translate(-W / 2, -H * 0.45)
     s["fn"](c, t, d, m)
     c.restore()
+    vignette(c)
     covered = False
     if s.get("end"):
         covered = endcard(c, t, d, END[0], END[1], d - 2.2)
     if not covered:
         header_pill(c, TITLE)
         caption_box(c, s["cap"], s["en"], t, m)
-    first = s is not None and s.get("first")
-    fi = 0 if first else 1 - ease(t / 0.35)
-    fo = 0 if s.get("end") else ease((t - (d - 0.3)) / 0.3)
+        if prog is not None: progress(c, prog)
+        if hook and s.get("first") and t < m[0] + 0.2:
+            hook_banner(c, hook, t)
+    first = s.get("first")
+    fi = 0 if first else 1 - ease(t / 0.22)
+    fo = 0 if s.get("end") else ease((t - (d - 0.18)) / 0.18)
     a = max(fi, fo)
     if a > 0:
         c.set_source_rgba(*CREAM, a); c.paint()
 
 
-def render_scene(s, T, TITLE, END):
+def render_scene(s, T, TITLE, END, off=0.0, total=None, hook=None):
     k = s["k"]; d = T[k]["dur"]; m = T[k]["marks"]; n = int(round(d * FPS))
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     tmp = f"seg/{k}.tmp.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp], stdin=subprocess.PIPE)
     for i in range(n):
-        draw(s, i / FPS, d, m, surf, TITLE, END); surf.flush(); p.stdin.write(bytes(surf.get_data()))
+        draw(s, i / FPS, d, m, surf, TITLE, END, (off + i / FPS) / total if total else None, hook); surf.flush(); p.stdin.write(bytes(surf.get_data()))
     p.stdin.close(); p.wait()
     if p.returncode == 0: os.replace(tmp, f"seg/{k}.mp4")
 
 
-def run(SLUG, TITLE, SCENES, END):
+def run(SLUG, TITLE, SCENES, END, HOOK=None, NO=None):
+    if NO: TITLE = f"聖書のお話 #{NO}｜{TITLE}"
     SCENES[0]["first"] = True; SCENES[-1]["end"] = True
     os.makedirs("seg", exist_ok=True); os.makedirs("still", exist_ok=True)
     arg = sys.argv[1:]
@@ -118,12 +156,15 @@ def run(SLUG, TITLE, SCENES, END):
     if arg and arg[0] == "still":
         for i in range(1, len(arg), 2):
             k, t = arg[i], float(arg[i + 1]); s = next(x for x in SCENES if x["k"] == k)
-            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); draw(s, t, T[k]["dur"], T[k]["marks"], surf, TITLE, END)
+            off = sum(T[x["k"]]["dur"] for x in SCENES[:SCENES.index(s)]); total = sum(T[x["k"]]["dur"] for x in SCENES)
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); draw(s, t, T[k]["dur"], T[k]["marks"], surf, TITLE, END, (off + t) / total, HOOK)
             surf.write_to_png(f"still/{k}_{t}.png")
         print("ok"); return
+    total = sum(T[x["k"]]["dur"] for x in SCENES); off = 0.0
     for s in SCENES:
-        if arg and s["k"] not in arg: continue
-        render_scene(s, T, TITLE, END); print(s["k"], flush=True)
+        if not (arg and s["k"] not in arg):
+            render_scene(s, T, TITLE, END, off, total, HOOK); print(s["k"], flush=True)
+        off += T[s["k"]]["dur"]
     with open("list.txt", "w") as f:
         for s in SCENES: f.write(f"file 'seg/{s['k']}.mp4'\n")
     with open("alist.txt", "w") as f:
@@ -217,3 +258,124 @@ def speech(c, x, y, txt, size=46, alpha=1.0):
     c.set_source_rgba(*INK, alpha); c.set_line_width(4); c.stroke()
     c.new_path(); c.move_to(x - 20, y - 2); c.line_to(x, y + 28); c.line_to(x + 20, y - 2); c.close_path(); c.set_source_rgba(1, 1, 1, 0.95 * alpha); c.fill(); c.restore()
     text_c(c, txt, x, y - h + 22 + size, size, INK, alpha=alpha)
+
+
+# ---------- 追加の部品（第2弾） ----------
+def stripes(cols, x0=-48, x1=48):
+    g = cairo.LinearGradient(x0, 0, x1, 0); n = len(cols)
+    for i, h in enumerate(cols):
+        g.add_color_stop_rgb(i / n, *hexc(h)); g.add_color_stop_rgb((i + 1) / n - 0.001, *hexc(h))
+    return g
+
+
+def crown(c, x, y, s=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.new_path(); c.move_to(-34, 0); c.line_to(-34, -30); c.line_to(-17, -14); c.line_to(0, -36); c.line_to(17, -14); c.line_to(34, -30); c.line_to(34, 0); c.close_path()
+    stroke_fill(c, hexc("F3C75F"), 4); circle(c, 0, -10, 5, hexc("E98C82"), 0, False); c.restore()
+
+
+def wall(c, x, y, w, h, col=hexc("D9C29A"), fall=0.0, seed=1):
+    import random
+    rnd = random.Random(seed)
+    bw, bh = 70, 36
+    for r in range(int(h // bh)):
+        for k in range(int(w // bw) + 1):
+            bx = x + k * bw - (bw / 2 if r % 2 else 0); by = y - (r + 1) * bh
+            if bx < x - bw / 2 or bx > x + w: continue
+            dy = fall * rnd.uniform(200, 600) * (r + 1) / (h / bh); dx = fall * rnd.uniform(-120, 120); rot = fall * rnd.uniform(-1, 1)
+            c.save(); c.translate(bx + bw / 2 + dx, by + bh / 2 + dy); c.rotate(rot)
+            rrect(c, -bw / 2 + 2, -bh / 2 + 2, bw - 4, bh - 4, 5); stroke_fill(c, col, 3); c.restore()
+
+
+def tower(c, x, y, tiers, prog=1.0):
+    shown = tiers * prog
+    for i in range(int(math.ceil(shown))):
+        w = 420 - i * 46; h = 90
+        a = min(1, shown - i)
+        c.save(); c.push_group()
+        rrect(c, x - w / 2, y - (i + 1) * h, w, h, 6); stroke_fill(c, hexc("D9A35F"), 5)
+        c.set_source_rgb(*hexc("B07443")); c.set_line_width(3)
+        for k in range(1, 4):
+            c.new_path(); c.move_to(x - w / 2 + 8, y - i * h - k * h / 4); c.line_to(x + w / 2 - 8, y - i * h - k * h / 4); c.stroke()
+        rrect(c, x - 16, y - i * h - 60, 32, 46, 14); stroke_fill(c, hexc("6B4A33"), 4)
+        c.pop_group_to_source(); c.paint_with_alpha(a); c.restore()
+
+
+def horn(c, x, y, s=1.0, rot=0.0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    c.new_path(); c.move_to(0, 0); c.curve_to(30, -10, 70, -30, 90, -70); c.line_to(110, -60); c.curve_to(90, -10, 40, 14, 0, 12); c.close_path()
+    stroke_fill(c, hexc("E8D4AE"), 4); c.restore()
+
+
+def wheat(c, x, y, h, t, i=0):
+    sw = math.sin(t * 1.5 + i) * 6
+    c.set_source_rgb(*hexc("C9A04B")); c.set_line_width(4); c.new_path(); c.move_to(x, y); c.curve_to(x, y - h * 0.5, x + sw, y - h * 0.8, x + sw, y - h); c.stroke()
+    for k in range(5):
+        ellipse(c, x + sw - 6, y - h + 8 + k * 12, 6, 9, hexc("E3B54B"), 0, False, rot=0.4)
+        ellipse(c, x + sw + 6, y - h + 8 + k * 12, 6, 9, hexc("E3B54B"), 0, False, rot=-0.4)
+
+
+def donkey(c, x, y, s, t, walk=False, rider=False):
+    c.save(); c.translate(x, y - (abs(math.sin(t * 7)) * 4 if walk else 0)); c.scale(s, s)
+    col = hexc("A9A3A0")
+    legs(c, [-38, -14, 16, 40], 0, t if walk else 0, col, 46)
+    ellipse(c, 0, -60, 62, 34, col, 5)
+    c.new_path(); c.move_to(42, -78); c.line_to(70, -130); c.line_to(96, -118); c.line_to(66, -64); c.close_path(); stroke_fill(c, col, 5)
+    ellipse(c, 100, -124, 30, 20, col, 5, rot=0.4)
+    for ex in (78, 90): ellipse(c, ex, -158, 7, 20, col, 4, rot=-0.2)
+    eye(c, 102, -130, 3.5)
+    c.restore()
+
+
+def pyramid(c, x, y, s=1.0):
+    c.new_path(); c.move_to(x - 160 * s, y); c.line_to(x, y - 170 * s); c.line_to(x + 160 * s, y); c.close_path(); stroke_fill(c, hexc("E3C78F"), 5)
+    c.new_path(); c.move_to(x, y - 170 * s); c.line_to(x + 40 * s, y); c.set_source_rgba(0, 0, 0, 0.08); c.line_to(x + 160 * s, y); c.close_path(); c.fill()
+
+
+def palm(c, x, y, s=1.0, t=0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.set_source_rgb(*hexc("9C7A55")); c.set_line_width(16); c.new_path(); c.move_to(0, 0); c.curve_to(6, -80, -4, -160, 10, -230); c.stroke()
+    for a in range(5):
+        ang = -math.pi / 2 + (a - 2) * 0.6 + math.sin(t + a) * 0.05
+        c.save(); c.translate(10, -230); c.rotate(ang)
+        c.new_path(); c.move_to(0, 0); c.curve_to(40, -20, 90, -10, 120, 30); c.curve_to(80, 0, 40, 6, 0, 0); c.close_path(); stroke_fill(c, hexc("7FAF6A"), 4)
+        c.restore()
+    c.restore()
+
+
+def small_fish(c, x, y, s, col, t=0, flip=False):
+    c.save(); c.translate(x, y); c.scale(-s if flip else s, s)
+    c.new_path(); c.move_to(-30, 0); c.line_to(-50, -16); c.line_to(-50, 16); c.close_path(); stroke_fill(c, col, 3)
+    ellipse(c, 0, 0, 34, 20, col, 3); circle(c, 16, -4, 3.5, INK, 0, False); c.restore()
+
+
+def lamp(c, x, y, s=1.0, t=0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    g = cairo.RadialGradient(0, -40, 4, 0, -40, 160); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.5); g.add_color_stop_rgba(1, 1, 0.85, 0.5, 0)
+    c.set_source(g); c.arc(0, -40, 160, 0, 2 * math.pi); c.fill()
+    ellipse(c, 0, 0, 40, 16, hexc("C98B5A"), 4)
+    fl = 1 + math.sin(t * 10) * 0.08
+    c.save(); c.translate(26, -10); c.scale(1, fl); c.new_path(); c.move_to(0, 0); c.curve_to(-12, -14, -4, -30, 0, -40); c.curve_to(4, -30, 12, -14, 0, 0); c.restore()
+    c.set_source_rgb(*hexc("F2A65A")); c.fill(); c.restore()
+
+
+def lying(c, x, y, s, robe, t=0, hair=None, bandage=False):
+    c.save(); c.translate(x, y); c.rotate(-math.pi / 2); person(c, 0, 0, s, robe, t=t, hair=hair, sad=not bandage); c.restore()
+    if bandage:
+        c.save(); c.translate(x, y); c.rotate(-math.pi / 2)
+        c.set_source_rgba(1, 1, 1, 0.95); c.set_line_width(10 * s); c.new_path(); c.arc(0, -160 * s, 46 * s, 1.1 * math.pi, 1.9 * math.pi); c.stroke(); c.restore()
+
+
+def glow(c, x, y, r, col=(1, 0.92, 0.6), a=0.5):
+    g = cairo.RadialGradient(x, y, 4, x, y, r); g.add_color_stop_rgba(0, *col, a); g.add_color_stop_rgba(1, *col, 0)
+    c.set_source(g); c.new_path(); c.arc(x, y, r, 0, 2 * math.pi); c.fill()
+
+
+def title_pop(c, t, small, big, y1=700, y2=830, col=GREEN, scol=INK):
+    sc, k = pop(t, 0.0, 0.3)
+    c.save(); c.translate(W / 2, y2); c.scale(sc, sc); c.translate(-W / 2, -y2)
+    if scol == INK:
+        rrect(c, 90, (y1 - 90) if small else (y2 - 130), W - 180, (y2 + 50) - ((y1 - 90) if small else (y2 - 130)), 40); c.set_source_rgba(1, 1, 1, 0.72); c.fill()
+    if small: text_c(c, small, W / 2, y1, 66, scol)
+    text_c(c, big, W / 2, y2, 118, col, 'black')
+    c.restore()
