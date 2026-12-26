@@ -15,6 +15,7 @@ W, H, FPS = R.W, R.H, R.FPS
 SPEED = 1.5   # 足立さんの希望：アニメは1.5倍速がふつう
 VOICE = "jf_nezumi"   # 足立さんが選んだ声（B：少し高め）
 PITCH = 1.1           # 声の高さ（1.1倍）
+TALK = 1.1            # しゃべる速さ（12/26 足立さん「もっとテンポ良く」→ 0.88から1.1へ）
 
 
 def caption_box(c, jp, en, t, marks):
@@ -55,17 +56,18 @@ def endcard(c, t, d, big, src, start):
 
 def make_voice(SCENES):
     os.environ["HITOIKI_VOICE"] = VOICE
+    os.environ["HITOIKI_SPEED"] = str(TALK)
     import numpy as np, soundfile as sf, talk2
     info = {}
     for i, s in enumerate(SCENES):
-        parts = []; sr = 24000; marks = []; t = 0.5
-        parts.append(np.zeros(int(sr * 0.5), np.float32))
+        parts = []; sr = 24000; marks = []; t = 0.35
+        parts.append(np.zeros(int(sr * 0.35), np.float32))
         for j, l in enumerate(s["voice"]):
             a, sr, ph = talk2.say(l); print(s["k"], ph)
             parts.append(a); t += len(a) / sr; marks.append(t)
-            g = 0.45 if j < len(s["voice"]) - 1 else 0.0
+            g = 0.3 if j < len(s["voice"]) - 1 else 0.0
             parts.append(np.zeros(int(sr * g), np.float32)); t += g
-        tail = 2.6 if s.get("end") else 0.9
+        tail = 2.6 if s.get("end") else 0.7
         parts.append(np.zeros(int(sr * tail), np.float32)); t += tail
         v = np.concatenate(parts); sf.write(f"{s['k']}.wav", v, sr)
         info[s["k"]] = {"dur": round(len(v) / sr, 3), "marks": [round(m, 3) for m in marks]}

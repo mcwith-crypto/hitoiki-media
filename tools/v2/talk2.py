@@ -22,7 +22,7 @@ def say(text):
         from misaki import ja
         _k = Kokoro(f"{TTS}/kokoro-v1.0.onnx", f"{TTS}/voices-v1.0.bin"); _g = ja.JAG2P()
     r = _g(text); ph = r if isinstance(r, str) else r[0]
-    a, sr = _k.create(ph, voice=VOICE, speed=0.88, lang="ja", is_phonemes=True)
+    a, sr = _k.create(ph, voice=VOICE, speed=float(os.environ.get("HITOIKI_SPEED", "0.88")), lang="ja", is_phonemes=True)
     return np.asarray(a, dtype=np.float32), sr, ph
 
 
