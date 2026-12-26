@@ -24,7 +24,8 @@
     "h2",
     "p10",
     "c4",
-    "c6"
+    "c6",
+    "c19"
    ],
    "para": "世の終わりまで、\nいつもあなたといっしょにいる。",
    "kjv": "Lo, I am with you alway, even unto the end of the world.",
@@ -116,7 +117,8 @@
    ],
    "used_in": [
     "h9",
-    "c6"
+    "c6",
+    "c19"
    ],
    "para": "神さまは、ひとり子をあたえるほど\nこの世界を愛した。",
    "kjv": "For God so loved the world, that he gave his only begotten Son.",
@@ -131,7 +133,8 @@
     "h10",
     "p02",
     "c6",
-    "c7"
+    "c7",
+    "c20"
    ],
    "para": "つかれている人は、わたしのところへ。\n休ませてあげよう。",
    "kjv": "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
@@ -478,7 +481,9 @@
    "bungo": [
     "「光は暗黒に照る」"
    ],
-   "used_in": [],
+   "used_in": [
+    "h53"
+   ],
    "para": "光は、暗やみの中で\nかがやいている。",
    "kjv": "And the light shineth in darkness.",
    "kjv_ref": "John 1:5",
@@ -489,7 +494,9 @@
    "bungo": [
     "「我は復活なり、生命なり、我を信ずる者は死ぬとも生きん。」"
    ],
-   "used_in": [],
+   "used_in": [
+    "c20"
+   ],
    "para": "わたしは、よみがえりであり、\nいのちである。",
    "kjv": "I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live.",
    "kjv_ref": "John 11:25",
@@ -560,6 +567,108 @@
    "kjv": "Persecuted, but not forsaken; cast down, but not destroyed.",
    "kjv_ref": "2 Corinthians 4:9",
    "checked": "2026-12-25 truechristian.church japbungo（大正改訳 新約）で原文確認。旧字は新字に直した。"
+  },
+  {
+   "src": "ロマ人への書 5章8節",
+   "bungo": [
+    "「然れど我等がなほ罪人たりし時、キリスト我等のために死に給ひしに由りて、神は我らに対する愛をあらはし給へり。」"
+   ],
+   "used_in": [
+    "c19"
+   ],
+   "para": "まだ罪の中にいたときに、\nキリストは身代わりに死んでくれた。\nそれが、神さまの愛のしるし。",
+   "kjv": "But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.",
+   "kjv_ref": "Romans 5:8",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
+  },
+  {
+   "src": "ロマ人への書 8章1節",
+   "bungo": [
+    "「この故に今やキリスト・イエスに在る者は罪の定めらるることなし。」"
+   ],
+   "used_in": [
+    "c19"
+   ],
+   "para": "イエスさまにつながる人は、\nもう罪に定められない。",
+   "kjv": "There is therefore now no condemnation to them which are in Christ Jesus.",
+   "kjv_ref": "Romans 8:1",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
+  },
+  {
+   "src": "ロマ人への書 8章26節",
+   "bungo": [
+    "「斯くのごとく御霊も我らの弱を助けたまふ。我らは如何に祈るべきかを知らざれども、御霊みづから言ひ難き歎をもて執成し給ふ。」"
+   ],
+   "used_in": [
+    "h51"
+   ],
+   "para": "どう祈ればいいかわからない時も、\n聖霊さまが、弱いあなたを助けて、\nかわりに祈ってくださる。",
+   "kjv": "Likewise the Spirit also helpeth our infirmities: for we know not what we should pray for as we ought: but the Spirit itself maketh intercession for us with groanings which cannot be uttered.",
+   "kjv_ref": "Romans 8:26",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
+  },
+  {
+   "src": "ロマ人への書 8章31節",
+   "bungo": [
+    "「然れば此等の事につきて何をか言はん、神もし我らの味方ならば、誰か我らに敵せんや。」"
+   ],
+   "used_in": [
+    "h50"
+   ],
+   "para": "神さまが味方なら、\nだれもあなたに勝てない。",
+   "kjv": "What shall we then say to these things? If God be for us, who can be against us?",
+   "kjv_ref": "Romans 8:31",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
+  },
+  {
+   "src": "ロマ人への書 8章37節",
+   "bungo": [
+    "「されど凡てこれらの事の中にありても、我らを愛したまふ者に頼り、勝ち得て余あり。」"
+   ],
+   "used_in": [
+    "h52"
+   ],
+   "para": "どんなことの中でも、\n愛してくださる方によって、\nあまりあるほど勝てる。",
+   "kjv": "Nay, in all these things we are more than conquerors through him that loved us.",
+   "kjv_ref": "Romans 8:37",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
+  },
+  {
+   "src": "ロマ人への書 8章38〜39節",
+   "bungo": [
+    "「われ確く信ず、死も生命も、御使も、権威ある者も、今ある者も後あらん者も、力ある者も、高きも深きも、此の他の造られたるものも、我らの主キリスト・イエスにある神の愛より、我らを離れしむるを得ざることを。」"
+   ],
+   "used_in": [],
+   "para": "なにがあっても、\n神さまの愛から、\nあなたを引きはなすものはない。",
+   "kjv": "For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.",
+   "kjv_ref": "Romans 8:38-39",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
+  },
+  {
+   "src": "ロマ人への書 10章9節",
+   "bungo": [
+    "「即ち、なんぢ口にてイエスを主と言ひあらはし、心にて神の之を死人の中より甦へらせ給ひしことを信ぜば、救はるべし。」"
+   ],
+   "used_in": [
+    "c20"
+   ],
+   "para": "口で「イエスさまは主」と言い、\n神さまがイエスさまをよみがえらせたと\n心で信じるなら、救われる。",
+   "kjv": "That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.",
+   "kjv_ref": "Romans 10:9",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
+  },
+  {
+   "src": "ロマ人への書 10章13節",
+   "bungo": [
+    "「すべて主の御名を呼び求むる者は救はるべし。」"
+   ],
+   "used_in": [
+    "c20"
+   ],
+   "para": "主の名前を呼ぶ人は、\nだれでも救われる。",
+   "kjv": "For whosoever shall call upon the name of the Lord shall be saved.",
+   "kjv_ref": "Romans 10:13",
+   "checked": "2026-12-27 truechristian.church japbungo（大正改訳）と照合、旧字は新字に"
   }
  ]
 }
