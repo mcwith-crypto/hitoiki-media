@@ -13,6 +13,8 @@ from R import *  # 形の部品
 
 W, H, FPS = R.W, R.H, R.FPS
 SPEED = 1.5   # 足立さんの希望：アニメは1.5倍速がふつう
+VOICE = "jf_nezumi"   # 足立さんが選んだ声（B：少し高め）
+PITCH = 1.1           # 声の高さ（1.1倍）
 
 
 def caption_box(c, jp, en, t, marks):
@@ -52,6 +54,7 @@ def endcard(c, t, d, big, src, start):
 
 
 def make_voice(SCENES):
+    os.environ["HITOIKI_VOICE"] = VOICE
     import numpy as np, soundfile as sf, talk2
     info = {}
     for i, s in enumerate(SCENES):
@@ -131,7 +134,7 @@ def run(SLUG, TITLE, SCENES, END):
        f"-filter_complex \"[1]aresample=48000,volume=1.6[vo];[2]afade=t=in:d=1,afade=t=out:st={D-1.5}:d=1.5,lowpass=f=1500[bg];[vo][bg]amix=inputs=2:normalize=0[a]\" "
        f"-map 0:v -map \"[a]\" -c:v copy -c:a aac -b:a 160k -t {D} full.mp4")
     os.makedirs("out", exist_ok=True)
-    sh(f"ffmpeg -y -loglevel error -i full.mp4 -filter_complex \"[0:v]setpts=PTS/{SPEED},fps=30[v];[0:a]atempo={SPEED}[a]\" -map \"[v]\" -map \"[a]\" "
+    sh(f"ffmpeg -y -loglevel error -i full.mp4 -filter_complex \"[0:v]setpts=PTS/{SPEED},fps=30[v];[0:a]asetrate=48000*{PITCH},aresample=48000,atempo={SPEED/PITCH:.6f}[a]\" -map \"[v]\" -map \"[a]\" "
        f"-c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart out/{SLUG}.tmp.mp4")
     os.replace(f"out/{SLUG}.tmp.mp4", f"out/{SLUG}.mp4")
     print("できた", SLUG, round(D / SPEED, 1), "秒")
