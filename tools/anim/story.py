@@ -15,11 +15,13 @@ W, H, FPS = R.W, R.H, R.FPS
 SPEED = 1.5   # 足立さんの希望：アニメは1.5倍速がふつう
 VOICE = "jf_nezumi"   # 足立さんが選んだ声（B：少し高め）
 PITCH = 1.1           # 声の高さ（1.1倍）
+SERIES = "聖書のお話"   # シリーズ名（聖書と今 などで上書き）
+ENDQ = "次は、どのお話がいい？\nコメントで教えてね"
 TALK = 1.1            # しゃべる速さ（12/26 足立さん「もっとテンポ良く」→ 0.88から1.1へ）
 
 
 def caption_box(c, jp, en, t, marks):
-    idx = 0 if t < marks[0] + 0.15 else 1
+    idx = 0 if (t < marks[0] + 0.15 or len(jp) == 1) else 1
     line = jp[idx]
     start = -0.25 if idx == 0 else marks[0] + 0.15
     a = ease((t - start) / 0.25)
@@ -53,7 +55,7 @@ def endcard(c, t, d, big, src, start):
     ellipse(c, -16, -16, 18, 10, hexc("BFD9A8"), 0, False, rot=0.3); ellipse(c, 16, -22, 18, 10, hexc("F3D36B"), 0, False, rot=-0.3)
     c.restore()
     text_c(c, "ひといき聖書", W / 2 + 20, 1336, 44, GREEN, 'black', alpha=a)
-    text_c(c, "次は、どのお話がいい？\nコメントで教えてね", W / 2, 1480, 34, hexc("5C554C"), cairo.FONT_WEIGHT_NORMAL, alpha=a)
+    text_c(c, ENDQ, W / 2, 1480, 34, hexc("5C554C"), cairo.FONT_WEIGHT_NORMAL, alpha=a)
     return a > 0.5
 
 
@@ -145,7 +147,7 @@ def render_scene(s, T, TITLE, END, off=0.0, total=None, hook=None):
 
 
 def run(SLUG, TITLE, SCENES, END, HOOK=None, NO=None):
-    if NO: TITLE = f"聖書のお話 #{NO}｜{TITLE}"
+    if NO: TITLE = f"{SERIES} #{NO}｜{TITLE}"
     SCENES[0]["first"] = True; SCENES[-1]["end"] = True
     os.makedirs("seg", exist_ok=True); os.makedirs("still", exist_ok=True)
     arg = sys.argv[1:]
