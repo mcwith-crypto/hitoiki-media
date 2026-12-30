@@ -90,7 +90,8 @@
     "「我いかで汝を去り、いかで汝を棄てんや。」"
    ],
    "used_in": [
-    "h7"
+    "h7",
+    "c21"
    ],
    "para": "わたしは決して、あなたを離れない。\n決して、見捨てない。",
    "kjv": "I will never leave thee, nor forsake thee.",
@@ -229,7 +230,8 @@
     "「夜はよもすがら泣きかなしむとも、朝にはよろこびうたはん。」"
    ],
    "used_in": [
-    "h17"
+    "h17",
+    "c21"
    ],
    "para": "夜通し泣いても、\n朝には、よろこびがくる。",
    "kjv": "Weeping may endure for a night, but joy cometh in the morning.",
@@ -382,7 +384,9 @@
    "bungo": [
     "「幸福なるかな、悲しむ者。その人は慰められん。」"
    ],
-   "used_in": [],
+   "used_in": [
+    "c21"
+   ],
    "para": "悲しんでいる人は、しあわせ。\nその人は、なぐさめられるから。",
    "kjv": "Blessed are they that mourn: for they shall be comforted.",
    "kjv_ref": "Matthew 5:4",
@@ -459,7 +463,9 @@
    "bungo": [
     "「イエス涙をながし給ふ。」"
    ],
-   "used_in": [],
+   "used_in": [
+    "c21"
+   ],
    "para": "イエスは、涙を流した。",
    "kjv": "Jesus wept.",
    "kjv_ref": "John 11:35",
