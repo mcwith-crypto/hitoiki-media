@@ -43,7 +43,7 @@ def label(im, txt, a=1.0):
     tw = d.textlength(txt, font=f); d.text(((W-tw)/2, 45), txt, font=f, fill=(226, 196, 140, int(230*a)))
 
 def hook(im, txt, t):
-    a = min(1, t/0.3) * min(1, max(0, (2.6-t)/0.4))
+    a = min(1, max(0, (2.6-t)/0.4))
     if a <= 0: return im
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     f = ImageFont.truetype(SANS, 66, index=0); yy = 300
@@ -51,6 +51,24 @@ def hook(im, txt, t):
         tw = d.textlength(ln, font=f)
         d.rectangle(((W-tw)/2-26, yy-14, (W+tw)/2+26, yy+86), fill=(12, 8, 4, int(200*a)))
         d.text(((W-tw)/2, yy), ln, font=f, fill=(255, 220, 150, int(255*a))); yy += 112
+    im = im.convert("RGBA"); im.alpha_composite(lay); return im.convert("RGB")
+
+def title_card(im, t):
+    """最初の約3秒：まん中に大きくタイトル（1枚目＝サムネイルにも出る）"""
+    a = 1.0 if t < 2.6 else max(0.0, 1 - (t-2.6)/0.45)
+    if a <= 0 or not EP.get("title"): return im
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    cy = 900
+    for k in range(260):   # 上下にやわらかく消える暗い帯
+        al = int(170*a*(1 - abs(k-130)/130)**0.6)
+        d.line((0, cy-130+k, W, cy-130+k), fill=(10, 6, 3, al))
+    f1 = ImageFont.truetype(SERIF, 40, index=0); lab = EP["label"]
+    tw = d.textlength(lab, font=f1); d.text(((W-tw)/2, cy-112), lab, font=f1, fill=(226, 190, 128, int(255*a)))
+    ttl = EP["title"]; size = 132 if len(ttl) <= 5 else (112 if len(ttl) <= 7 else 96)
+    f2 = ImageFont.truetype(SERIF, size, index=0); tw = d.textlength(ttl, font=f2)
+    d.text(((W-tw)/2, cy-50), ttl, font=f2, fill=(255, 246, 228, int(255*a)), stroke_width=4, stroke_fill=(10, 6, 3, int(220*a)))
+    y2 = cy-50+size+34
+    d.line(((W-tw)/2, y2, (W+tw)/2, y2), fill=(214, 176, 110, int(230*a)), width=3)
     im = im.convert("RGBA"); im.alpha_composite(lay); return im.convert("RGB")
 
 def bar(im, p):
@@ -111,11 +129,12 @@ def render():
         if k > 0 and t < XF:
             p = sc[k-1]; pT = TM[p["k"]]; pf = int((pT["dur"]+t)*FPS) + int(XF*FPS)
             fr = cams[p["k"]](min(pf, int((pT["dur"]+XF)*FPS)+1))*(1-t/XF) + fr*(t/XF)
-        if i < 12: fr = fr * (i/12)
         im = post(fr, i, tuple(s.get("light", (540, 500, 900, 0.3))))
         if k == 0 and EP.get("hook"): im = hook(im, EP["hook"], t)
         if s.get("end"): im = endcard(im, t, s)
+        if k == 0: im = title_card(im, t)
         lines, a = caption_for(s, T, t)
+        if k == 0 and EP.get("title") and t < 3.0: a = 0
         if a > 0: im = text(im, lines, a, y=1440 - (len(lines)-1)*40)
         label(im, EP["label"]); bar(im, tg/total)
         return im
