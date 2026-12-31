@@ -166,7 +166,7 @@
 予備：なし（h17は58番に入れた）。
 
 ## 名画で見る聖書（シネマ版・不定期 12:00）
-作り方：tools/meiga/（cine.py・meiga.py・epXX.json）。絵は著作権切れの名画（ティソ1882年の版画など）。声 jm_kumo・速さ1.1（倍速にしない）。AIラベルあり。
+作り方：tools/meiga/（cine.py・meiga.py・depth.py・epXX.json）。depth.pyで奥行きを出して3Dカメラで動かす。絵は著作権切れの名画（ティソ1882年の版画など）。声 jm_kumo・速さ1.1（倍速にしない）。AIラベルあり。
 | No. | 日時 | 内容 | ファイル | Buffer ID |
 |---|---|---|---|---|
-| M1 | 1/2（土）12:00 | #1 放蕩息子（ルカ15章） | v2/meiga01_prodigal.mp4 | 6b35dee76fcef7f14c5887d3 |
+| M1 | 1/2（土）12:00 | #1 放蕩息子（ルカ15章） | v2/meiga01_prodigal_3d.mp4 | 6b35dee76fcef7f14c5887d3 |

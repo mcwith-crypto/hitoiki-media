@@ -78,3 +78,33 @@ def text(im, lines, alpha, y=1430, size=62, sub=None):
     sh = lay.filter(ImageFilter.GaussianBlur(10)); sh2 = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh2.putalpha(sh.getchannel("A").point(lambda v: int(v*0.7)))
     im = im.convert("RGBA"); im.alpha_composite(sh2); im.alpha_composite(lay)
     return im.convert("RGB")
+
+import cv2
+def load_depth(path, crop_bottom=0.12):
+    d = Image.open(path).convert("L"); w, h = d.size
+    d = d.crop((int(w*0.01), int(h*0.01), int(w*0.99), int(h*(1-crop_bottom))))
+    a = np.asarray(d).astype(np.float32)/255
+    a = cv2.GaussianBlur(a, (0, 0), 6)
+    a = cv2.dilate(a, np.ones((9, 9), np.uint8))   # near objects grow a bit -> less tearing at edges
+    a = cv2.GaussianBlur(a, (0, 0), 10)
+    return (a - a.min())/(a.max()-a.min()+1e-6)
+
+def shot3d(src, dep, n, cam0, cam1, px=0.05, py=0.0, zoom=0.10):
+    """2.5D: near things move more than far things"""
+    h, w, _ = src.shape
+    S = src.astype(np.float32)
+    uu, vv = np.meshgrid(np.arange(W, dtype=np.float32)/W, np.arange(H, dtype=np.float32)/H)
+    def get(f):
+        t = ease(f/(n-1))
+        cx = cam0[0] + (cam1[0]-cam0[0])*t; cy = cam0[1] + (cam1[1]-cam0[1])*t; wh = cam0[2] + (cam1[2]-cam0[2])*t
+        ch = wh*h; cw = ch*W/H
+        x0 = min(max(cx*w - cw/2, 0), w-cw); y0 = min(max(cy*h - ch/2, 0), h-ch)
+        sx = x0 + uu*cw; sy = y0 + vv*ch
+        dd = cv2.remap(dep, sx, sy, cv2.INTER_LINEAR)
+        k = t - 0.5
+        m = 1 - zoom*t*(dd - 0.3)
+        mx = x0 + cw/2; my = y0 + ch/2
+        sx2 = mx + (sx - mx)*m - k*px*cw*(dd - 0.4)
+        sy2 = my + (sy - my)*m - k*py*ch*(dd - 0.4)
+        return cv2.remap(S, sx2, sy2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return get

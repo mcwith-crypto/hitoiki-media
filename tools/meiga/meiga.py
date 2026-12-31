@@ -91,7 +91,17 @@ def render():
     for s in sc:
         if s.get("end"): s["end_at"] = TM[s["k"]]["marks"][-1] + 0.2
     nfr = int(round(total*FPS))
-    cams = {s["k"]: shot(src(s["img"]), int((TM[s["k"]]["dur"]+XF)*FPS)+2, tuple(s["cam"][0]), tuple(s["cam"][1]), None) for s in sc}
+    DEP = {}
+    def dep(name):
+        if name not in DEP: DEP[name] = load_depth("/home/claude/pd/" + name.rsplit(".",1)[0] + "_depth.png")
+        return DEP[name]
+    def mk(s):
+        n = int((TM[s["k"]]["dur"]+XF)*FPS)+2
+        if EP.get("p3d", True):
+            p = s.get("p3d", {})
+            return shot3d(src(s["img"]), dep(s["img"]), n, tuple(s["cam"][0]), tuple(s["cam"][1]), px=p.get("px", 0.08), py=p.get("py", 0.0), zoom=p.get("zoom", 0.08))
+        return shot(src(s["img"]), n, tuple(s["cam"][0]), tuple(s["cam"][1]), None)
+    cams = {s["k"]: mk(s) for s in sc}
     def frame(i):
         tg = i/FPS; k = max(j for j in range(len(sc)) if offs[j] <= tg + 1e-6); s = sc[k]; T = TM[s["k"]]
         t = tg - offs[k]; fi = int(t*FPS) + int(XF*FPS)
