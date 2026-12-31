@@ -4,10 +4,20 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H, FPS = 1080, 1920, 30
 SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"
 
-def grade(path, crop_bottom=0.12):
-    im = Image.open(path).convert("L")
+def grade(path, crop_bottom=0.12, box=None, color=False):
+    box = box or (0.01, 0.01, 0.99, 1-crop_bottom)
+    im = Image.open(path).convert("RGB")
     w, h = im.size
-    im = im.crop((int(w*0.01), int(h*0.01), int(w*0.99), int(h*(1-crop_bottom))))
+    im = im.crop((int(w*box[0]), int(h*box[1]), int(w*box[2]), int(h*box[3])))
+    if color:
+        c = np.asarray(im).astype(np.float32)/255
+        c = np.clip((c-0.03)/0.92, 0, 1)
+        lum = c.mean(2, keepdims=True)
+        c = lum + (c-lum)*0.85                                   # a little less saturation
+        c = c*np.array([1.06, 1.0, 0.88], np.float32)            # warm
+        c = np.clip(c, 0, 1)**0.95
+        return c*255
+    im = im.convert("L")
     a = np.asarray(im).astype(np.float32) / 255
     a = np.clip((a - 0.08) / 0.85, 0, 1) ** 0.9          # contrast
     lo = np.array([18, 12, 8], np.float32); mid = np.array([120, 82, 48], np.float32); hi = np.array([250, 226, 180], np.float32)
@@ -80,9 +90,10 @@ def text(im, lines, alpha, y=1430, size=62, sub=None):
     return im.convert("RGB")
 
 import cv2
-def load_depth(path, crop_bottom=0.12):
+def load_depth(path, crop_bottom=0.12, box=None):
+    box = box or (0.01, 0.01, 0.99, 1-crop_bottom)
     d = Image.open(path).convert("L"); w, h = d.size
-    d = d.crop((int(w*0.01), int(h*0.01), int(w*0.99), int(h*(1-crop_bottom))))
+    d = d.crop((int(w*box[0]), int(h*box[1]), int(w*box[2]), int(h*box[3])))
     a = np.asarray(d).astype(np.float32)/255
     a = cv2.GaussianBlur(a, (0, 0), 6)
     a = cv2.dilate(a, np.ones((9, 9), np.uint8))   # near objects grow a bit -> less tearing at edges

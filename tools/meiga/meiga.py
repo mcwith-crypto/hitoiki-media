@@ -34,7 +34,8 @@ def make_voice():
 
 SRC = {}
 def src(name):
-    if name not in SRC: SRC[name] = grade("/home/claude/pd/" + name)
+    a = EP.get("art", {}).get(name, {})
+    if name not in SRC: SRC[name] = grade("/home/claude/pd/" + name, box=a.get("box"), color=a.get("color", False))
     return SRC[name]
 
 def label(im, txt, a=1.0):
@@ -93,7 +94,8 @@ def render():
     nfr = int(round(total*FPS))
     DEP = {}
     def dep(name):
-        if name not in DEP: DEP[name] = load_depth("/home/claude/pd/" + name.rsplit(".",1)[0] + "_depth.png")
+        a = EP.get("art", {}).get(name, {})
+        if name not in DEP: DEP[name] = load_depth("/home/claude/pd/" + name.rsplit(".",1)[0] + "_depth.png", box=a.get("box"))
         return DEP[name]
     def mk(s):
         n = int((TM[s["k"]]["dur"]+XF)*FPS)+2
@@ -128,7 +130,7 @@ elif MODE == "still":
         off += TM[s["k"]]["dur"]
     for tt in sys.argv[4:]:
         i = int((off+float(tt))*FPS); frame(i).save(f"/tmp/m_{sys.argv[3]}_{tt}.jpg", quality=88)
-else:
+elif MODE == "full":
     frame, nfr, sc = render()
     subprocess.run("ffmpeg -y -loglevel error " + " ".join(f"-i {s['k']}.wav" for s in sc) +
                    f" -filter_complex \"{''.join(f'[{j}:a]' for j in range(len(sc)))}concat=n={len(sc)}:v=0:a=1[a]\" -map \"[a]\" -ar 48000 voice.wav", shell=True, check=True)
@@ -137,3 +139,12 @@ else:
     for i in range(nfr): p.stdin.write(frame(i).tobytes())
     p.stdin.close(); p.wait()
     if p.returncode == 0: os.replace("tmp.mp4", EP["slug"] + ".mp4"); print("done")
+
+if MODE == "sheet":
+    frame, nfr, sc = render(); TM = json.load(open("timing.json")); off = 0; ims = []
+    for s in sc:
+        T = TM[s["k"]]; t = T["marks"][-1] if not s.get("end") else T["dur"] - 0.5
+        ims.append(frame(int((off + t - 0.3)*FPS)).resize((360, 640))); off += T["dur"]
+    S = Image.new("RGB", (360*5, 640*2))
+    for i, im in enumerate(ims): S.paste(im, ((i % 5)*360, (i//5)*640))
+    S.save(f"/tmp/sheet_{EP['slug']}.jpg", quality=85)
