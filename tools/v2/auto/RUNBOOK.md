@@ -155,3 +155,18 @@
 
 ## 16. 今度やること（足立さんから「覚えといて」）
 - 礼拝のイメージ画像を作って投稿する（2026-12-28）。まだ手をつけていない。足立さんから「やって」と言われたら始める。教会の名前・場所は出さない。
+
+## 17. 名画で見る聖書（シネマ版・2026-12-31 追加・足立さんが「良かった」）
+- **何か**：100年以上前の聖書の名画（著作権切れ／CC0）に、奥行きAIで3Dカメラの動き＋光・フィルムの粒・明朝体字幕・男性ナレーションをつけた約1分のリール。人が本当に動くAI動画（Kling等）は無料では作れない（最安でも1本15クレジット＞無料10）ので、この方法が代わり。
+- **作り方**（tools/meiga/）：
+  1. 絵を探す：クリーブランド美術館 Open Access API（CC0・User-Agent必須）とシカゴ美術館 IIIF（is_public_domain）。Wikimedia APIはこの環境だと制限される。出典は art_src/SOURCES.md に追記。首・血など**残酷な絵は使わない**（ダビデの首の絵は外した）。
+  2. `python3 depth.py art/*.jpg`（Depth Anything V2 Small・CPUでOK。torch/transformersは pip で入る）
+  3. `python3 grid.py /tmp/g.jpg '{"名前":[左,上,右,下]}'` で目盛りつき画像を見て、場面ごとのカメラ（cx,cy,高さの割合）を決める
+  4. epNN.json を書く：slug・label・title・title_en・hook・art（box/color）・scenes（voice・cap・cap_en・cam・light、最後は end/big/big_en/src）
+  5. `python3 meiga.py epNN.json voice` → 読みを確認（「1匹→いっぴき」「百匹→ひゃっぴき」「四日→よっか」「主よ→しゅよ」「お父さん→おとうさん」「山道→やまみち」はかなで書く）
+  6. `python3 meiga.py epNN.json sheet` → /tmp/sheet_*.jpg で全場面を目で確認（絵と字幕が合っているか・はみ出し）
+  7. `python3 meiga.py epNN.json full`（約6分）→ v2/ に `_t` つきで置いて push → Buffer（reel・AIラベルあり・thumbnailOffset 0）
+- **見た目の決まり**：最初の約3秒は画面中央に大きくタイトル＋英語タイトル（1枚目＝サムネイル）。字幕は日本語の下に小さく英語。声 jm_kumo・速さ1.1（倍速にしない）。最後は暗い画面に一言＋出典＋英語。
+- **ストーリーにも出す**：ストーリーは60秒まで。`ffmpeg ... setpts=PTS/1.03 / atempo=1.03` で59秒にして v2/meiga0N_story.mp4 → Buffer story（link にリール本編のURL）。リールを出した日に出す。
+- **数字（12/19〜12/30）**：お話動画（ノア272再生・平均12秒・保存3、ヨナ180）＞ 8秒動画（40〜90再生・平均4秒）。**お話系を増やすのが正解。**
+- 同じお話のアニメ版（A2放蕩息子・A3羊・A4ダビデ・A14サマリア）と日にちが近くなりすぎないようにする。
