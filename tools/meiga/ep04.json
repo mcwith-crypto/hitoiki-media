@@ -59,6 +59,9 @@
    ],
    "cap": [
     "その夜、弟子たちは\n舟で湖をわたっていた。"
+   ],
+   "cap_en": [
+    "That night, the disciples were crossing the lake by boat."
    ]
   },
   {
@@ -87,6 +90,9 @@
    ],
    "cap": [
     "向かい風がはげしく、\n波が舟をゆさぶっていた。"
+   ],
+   "cap_en": [
+    "The wind was against them, and the waves shook the boat."
    ]
   },
   {
@@ -117,6 +123,10 @@
    "cap": [
     "夜明け前、湖の上を歩いて\n近づいてくる人がいた。",
     "弟子たちは、おばけだと思って\nさけんだ。"
+   ],
+   "cap_en": [
+    "Before dawn, someone came toward them, walking on the water.",
+    "Thinking it was a ghost, they cried out."
    ]
   },
   {
@@ -145,6 +155,9 @@
    ],
    "cap": [
     "「安心しなさい。わたしだ。\nおそれることはない」"
+   ],
+   "cap_en": [
+    "\"Take courage. It is I. Do not be afraid.\""
    ]
   },
   {
@@ -175,6 +188,10 @@
    "cap": [
     "「主よ、わたしも水の上を\n歩いてそちらへ行かせてください」",
     "「来なさい」"
+   ],
+   "cap_en": [
+    "\"Lord, let me come to you on the water.\"",
+    "\"Come.\""
    ]
   },
   {
@@ -205,6 +222,10 @@
    "cap": [
     "ペテロは舟からおりて、\n水の上を歩いた。",
     "でも強い風を見てこわくなり、\nしずみかけた。"
+   ],
+   "cap_en": [
+    "Peter stepped out of the boat and walked on the water.",
+    "But seeing the wind, he was afraid and began to sink."
    ]
   },
   {
@@ -235,6 +256,10 @@
    "cap": [
     "「主よ、助けてください！」",
     "イエスさまは、すぐに手をのばして\nペテロをつかんだ。"
+   ],
+   "cap_en": [
+    "\"Lord, save me!\"",
+    "Jesus immediately reached out and caught him."
    ]
   },
   {
@@ -263,6 +288,9 @@
    ],
    "cap": [
     "ふたりが舟に乗ると、\n風はやんだ。"
+   ],
+   "cap_en": [
+    "When they climbed into the boat, the wind stopped."
    ]
   },
   {
@@ -296,8 +324,14 @@
    ],
    "end": true,
    "big": "しずみそうな時、\nその手は、もう\nのびている。",
-   "src": "マタイによる福音書 14章より"
+   "src": "マタイによる福音書 14章より",
+   "cap_en": [
+    "When you feel like you're sinking,",
+    "His hand is already reaching for you."
+   ],
+   "big_en": "When you're sinking, His hand is already there."
   }
  ],
- "title": "水の上を歩く"
+ "title": "水の上を歩く",
+ "title_en": "Walking on Water"
 }

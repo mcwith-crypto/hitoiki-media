@@ -1,0 +1,336 @@
+{
+ "voice": "jm_kumo",
+ "talk": 1.1,
+ "endq": "次は、どの聖書のお話が見たい？",
+ "slug": "meiga07_sheep",
+ "label": "名画で見る聖書 #7",
+ "title": "迷子の羊",
+ "title_en": "The Lost Sheep",
+ "hook": "99匹をおいて、\n1匹をさがす？",
+ "art": {
+  "art/sheep_troyon.jpg": {
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "color": true
+  },
+  "art/sheep_millet.jpg": {
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "color": true
+  },
+  "art/sheep_study.jpg": {
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "color": true
+  }
+ },
+ "scenes": [
+  {
+   "k": "s1",
+   "img": "art/sheep_troyon.jpg",
+   "cam": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.45,
+     0.68,
+     0.75
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "ある羊飼いが、ひゃっぴきの羊を飼っていた。"
+   ],
+   "cap": [
+    "ある羊飼いが、\n100匹の羊を飼っていた。"
+   ],
+   "cap_en": [
+    "A shepherd had one hundred sheep."
+   ]
+  },
+  {
+   "k": "s2",
+   "img": "art/sheep_study.jpg",
+   "cam": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.4,
+     0.5,
+     0.75
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "ある日、数えてみると、いっぴき、たりない。"
+   ],
+   "cap": [
+    "ある日、数えてみると、\n1匹たりない。"
+   ],
+   "cap_en": [
+    "One day he counted them. One was missing."
+   ]
+  },
+  {
+   "k": "s3",
+   "img": "art/sheep_millet.jpg",
+   "cam": [
+    [
+     0.5,
+     0.55,
+     1.0
+    ],
+    [
+     0.6,
+     0.5,
+     0.85
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "いっぴきは、群れからはぐれて、どこかで、迷っていた。"
+   ],
+   "cap": [
+    "1匹は群れからはぐれて、\nどこかで迷っていた。"
+   ],
+   "cap_en": [
+    "One sheep had wandered off and was lost somewhere."
+   ]
+  },
+  {
+   "k": "s4",
+   "img": "art/sheep_millet.jpg",
+   "cam": [
+    [
+     0.2,
+     0.35,
+     0.7
+    ],
+    [
+     0.2,
+     0.33,
+     0.5
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "羊飼いは、九十九匹をのこして、",
+    "いなくなったいっぴきを、さがしに出かけた。"
+   ],
+   "cap": [
+    "羊飼いは、99匹をのこして、",
+    "いなくなった1匹を\nさがしに出かけた。"
+   ],
+   "cap_en": [
+    "The shepherd left the ninety-nine",
+    "and went to look for the one that was lost."
+   ]
+  },
+  {
+   "k": "s5",
+   "img": "art/sheep_millet.jpg",
+   "cam": [
+    [
+     0.85,
+     0.35,
+     0.6
+    ],
+    [
+     0.88,
+     0.32,
+     0.45
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "見つかるまで、ずっと。"
+   ],
+   "cap": [
+    "見つかるまで、ずっと。"
+   ],
+   "cap_en": [
+    "He kept searching until he found it."
+   ]
+  },
+  {
+   "k": "s6",
+   "img": "art/sheep_troyon.jpg",
+   "cam": [
+    [
+     0.5,
+     0.45,
+     0.75
+    ],
+    [
+     0.48,
+     0.48,
+     0.56
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "見つけると、羊飼いは大よろこびで、羊を肩にかついで、帰った。"
+   ],
+   "cap": [
+    "見つけると、大よろこびで\n羊を肩にかついで帰った。"
+   ],
+   "cap_en": [
+    "When he found it, he joyfully carried it home on his shoulders."
+   ]
+  },
+  {
+   "k": "s7",
+   "img": "art/sheep_troyon.jpg",
+   "cam": [
+    [
+     0.5,
+     0.3,
+     0.9
+    ],
+    [
+     0.5,
+     0.35,
+     0.7
+    ]
+   ],
+   "light": [
+    540,
+    500,
+    900,
+    0.3
+   ],
+   "voice": [
+    "そして友だちを呼んで、言った。",
+    "いっしょに喜んでください。いなくなった羊が、見つかったから。"
+   ],
+   "cap": [
+    "友だちを呼んで言った。",
+    "「いっしょに喜んでください。\nいなくなった羊が見つかった」"
+   ],
+   "cap_en": [
+    "He called his friends and said,",
+    "\"Rejoice with me! I have found my lost sheep.\""
+   ]
+  },
+  {
+   "k": "s8",
+   "img": "art/sheep_study.jpg",
+   "cam": [
+    [
+     0.35,
+     0.45,
+     0.6
+    ],
+    [
+     0.35,
+     0.45,
+     0.46
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "イエスさまは言った。",
+    "ひとりが神さまのもとに帰ってくると、天では、大きなよろこびがある。"
+   ],
+   "cap": [
+    "イエスさまは言った。",
+    "「ひとりが神さまのもとに帰ると、\n天では大きなよろこびがある」"
+   ],
+   "cap_en": [
+    "Jesus said,",
+    "\"There is great joy in heaven when one comes home to God.\""
+   ]
+  },
+  {
+   "k": "s9",
+   "img": "art/sheep_millet.jpg",
+   "cam": [
+    [
+     0.6,
+     0.2,
+     0.6
+    ],
+    [
+     0.62,
+     0.2,
+     0.45
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    900,
+    0.4
+   ],
+   "voice": [
+    "あなたが、そのいっぴき。",
+    "神さまは、見つかるまで、さがしている。"
+   ],
+   "cap": [
+    "あなたが、その1匹。",
+    "神さまは、見つかるまで\nさがしている。"
+   ],
+   "cap_en": [
+    "You are that one sheep.",
+    "God keeps searching until you are found."
+   ],
+   "end": true,
+   "big": "あなたが、\nその1匹。",
+   "big_en": "You are that one sheep.",
+   "src": "ルカによる福音書 15章より"
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "voice": "jm_kumo",
+ "talk": 1.1,
+ "endq": "次は、どの聖書のお話が見たい？",
+ "slug": "meiga06_david",
+ "label": "名画で見る聖書 #6",
+ "title": "ダビデとゴリアテ",
+ "title_en": "David and Goliath",
+ "hook": "巨人に、\n石ころ1つで？",
+ "art": {
+  "art/dav_lautensack.jpg": {
+   "box": [
+    0.01,
+    0.01,
+    0.99,
+    0.99
+   ]
+  },
+  "art/dav_remb.jpg": {
+   "box": [
+    0.05,
+    0.03,
+    0.95,
+    0.97
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "k": "s1",
+   "img": "art/dav_lautensack.jpg",
+   "cam": [
+    [
+     0.6,
+     0.5,
+     1.0
+    ],
+    [
+     0.8,
+     0.55,
+     0.9
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "むかし、イスラエルの軍と、ペリシテの軍が、谷をはさんで、にらみ合っていた。"
+   ],
+   "cap": [
+    "むかし、イスラエルとペリシテの軍が、\n谷をはさんでにらみ合っていた。"
+   ],
+   "cap_en": [
+    "Long ago, the armies of Israel and the Philistines faced each other across a valley."
+   ]
+  },
+  {
+   "k": "s2",
+   "img": "art/dav_lautensack.jpg",
+   "cam": [
+    [
+     0.25,
+     0.6,
+     1.0
+    ],
+    [
+     0.25,
+     0.35,
+     0.7
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "ペリシテには、ゴリアテという、巨人の戦士がいた。",
+    "背の高さは、3メートル近く。"
+   ],
+   "cap": [
+    "ペリシテには、ゴリアテという\n巨人の戦士がいた。",
+    "背の高さは、\n3メートル近く。"
+   ],
+   "cap_en": [
+    "The Philistines had a giant warrior named Goliath.",
+    "He stood nearly three meters tall."
+   ]
+  },
+  {
+   "k": "s3",
+   "img": "art/dav_lautensack.jpg",
+   "cam": [
+    [
+     0.1,
+     0.55,
+     0.9
+    ],
+    [
+     0.12,
+     0.55,
+     0.75
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "ゴリアテは毎日さけんだ。だれか、おれと戦え。",
+    "イスラエルの兵士たちは、こわくて、動けなかった。"
+   ],
+   "cap": [
+    "ゴリアテは毎日さけんだ。\n「だれか、おれと戦え」",
+    "イスラエルの兵士たちは、\nこわくて動けなかった。"
+   ],
+   "cap_en": [
+    "Every day Goliath shouted, \"Someone, fight me!\"",
+    "Israel's soldiers were too afraid to move."
+   ]
+  },
+  {
+   "k": "s4",
+   "img": "art/dav_remb.jpg",
+   "cam": [
+    [
+     0.8,
+     0.6,
+     0.85
+    ],
+    [
+     0.8,
+     0.62,
+     0.62
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "そこへ来たのが、羊飼いの少年、ダビデ。"
+   ],
+   "cap": [
+    "そこへ来たのが、\n羊飼いの少年ダビデ。"
+   ],
+   "cap_en": [
+    "Then came David, a young shepherd boy."
+   ]
+  },
+  {
+   "k": "s5",
+   "img": "art/dav_remb.jpg",
+   "cam": [
+    [
+     0.35,
+     0.4,
+     0.9
+    ],
+    [
+     0.4,
+     0.35,
+     0.7
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "ダビデは言った。",
+    "わたしは、神さまの名によって、あなたに向かう。"
+   ],
+   "cap": [
+    "ダビデは言った。",
+    "「わたしは、神さまの名によって\nあなたに向かう」"
+   ],
+   "cap_en": [
+    "David said,",
+    "\"I come against you in the name of the Lord.\""
+   ]
+  },
+  {
+   "k": "s6",
+   "img": "art/dav_lautensack.jpg",
+   "cam": [
+    [
+     0.65,
+     0.72,
+     0.75
+    ],
+    [
+     0.66,
+     0.74,
+     0.52
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "よろいもつけず、",
+    "手には、川でひろった、なめらかな石が、5つ。"
+   ],
+   "cap": [
+    "よろいもつけず、",
+    "手には、川でひろった\nなめらかな石が5つ。"
+   ],
+   "cap_en": [
+    "No armor,",
+    "just five smooth stones from the stream."
+   ]
+  },
+  {
+   "k": "s7",
+   "img": "art/dav_lautensack.jpg",
+   "cam": [
+    [
+     0.5,
+     0.4,
+     1.0
+    ],
+    [
+     0.55,
+     0.42,
+     0.82
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "ダビデが石投げで放った石は、ゴリアテのひたいに当たり、",
+    "巨人は、倒れた。"
+   ],
+   "cap": [
+    "ダビデが放った石は、\nゴリアテのひたいに当たり、",
+    "巨人は、倒れた。"
+   ],
+   "cap_en": [
+    "David's stone struck Goliath on the forehead,",
+    "and the giant fell."
+   ]
+  },
+  {
+   "k": "s8",
+   "img": "art/dav_lautensack.jpg",
+   "cam": [
+    [
+     0.78,
+     0.3,
+     0.7
+    ],
+    [
+     0.8,
+     0.35,
+     0.55
+    ]
+   ],
+   "light": [
+    700,
+    400,
+    900,
+    0.35
+   ],
+   "voice": [
+    "勝利は、剣でも、やりでもない。",
+    "神さまのものだった。"
+   ],
+   "cap": [
+    "勝利は、剣でも、\nやりでもない。",
+    "神さまのものだった。"
+   ],
+   "cap_en": [
+    "The victory did not come by sword or spear.",
+    "It belonged to God."
+   ]
+  },
+  {
+   "k": "s9",
+   "img": "art/dav_remb.jpg",
+   "cam": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.5,
+     0.5,
+     0.85
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    900,
+    0.35
+   ],
+   "voice": [
+    "あなたの前の巨人が、どんなに大きくても。",
+    "神さまは、もっと大きい。"
+   ],
+   "cap": [
+    "あなたの前の巨人が、\nどんなに大きくても。",
+    "神さまは、もっと大きい。"
+   ],
+   "cap_en": [
+    "However big the giant in front of you is,",
+    "God is bigger."
+   ],
+   "end": true,
+   "big": "あなたの巨人より、\n神さまは、\nもっと大きい。",
+   "big_en": "God is bigger than the giant in front of you.",
+   "src": "サムエル記上 17章より"
+  }
+ ]
+}

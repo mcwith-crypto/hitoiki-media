@@ -68,6 +68,9 @@
    ],
    "cap": [
     "むかし、地上は\n争いと悪いことで\nいっぱいになっていた。"
+   ],
+   "cap_en": [
+    "Long ago, the earth was full of violence and evil."
    ]
   },
   {
@@ -98,6 +101,10 @@
    "cap": [
     "神さまは、心を痛めた。",
     "ノアに言った。\n「大きな舟をつくりなさい」"
+   ],
+   "cap_en": [
+    "God's heart was grieved.",
+    "He told Noah, \"Build a great ark.\""
    ]
   },
   {
@@ -126,6 +133,9 @@
    ],
    "cap": [
     "雨も降っていないのに、\nノアは家族と、\n長い時間をかけて舟をつくった。"
+   ],
+   "cap_en": [
+    "No rain had fallen, yet Noah and his family spent a long time building the ark."
    ]
   },
   {
@@ -156,6 +166,10 @@
    "cap": [
     "まわりの人は、\n笑ったかもしれない。",
     "それでもノアは、\n神さまのことばを信じた。"
+   ],
+   "cap_en": [
+    "People may have laughed at him.",
+    "But Noah trusted God's word."
    ]
   },
   {
@@ -184,6 +198,9 @@
    ],
    "cap": [
     "動物たちが、ひとつがいずつ、\n舟に入っていった。"
+   ],
+   "cap_en": [
+    "The animals went into the ark, two by two."
    ]
   },
   {
@@ -214,6 +231,10 @@
    "cap": [
     "やがて、四十日四十夜、\n雨が降りつづいた。",
     "でも、舟の中は\n守られていた。"
+   ],
+   "cap_en": [
+    "Then rain fell for forty days and forty nights.",
+    "But inside the ark, they were kept safe."
    ]
   },
   {
@@ -242,6 +263,9 @@
    ],
    "cap": [
     "水が引いて、\nノアたちは、かわいた地に出た。"
+   ],
+   "cap_en": [
+    "The waters went down, and they stepped onto dry land."
    ]
   },
   {
@@ -272,6 +296,10 @@
    "cap": [
     "神さまは空に虹をかけて、\n約束した。",
     "「もう二度と、\n洪水で地をほろぼさない」"
+   ],
+   "cap_en": [
+    "God set a rainbow in the sky and promised,",
+    "\"Never again will a flood destroy the earth.\""
    ]
   },
   {
@@ -305,8 +333,14 @@
    ],
    "end": true,
    "big": "神さまは、\n約束を\n守る方。",
-   "src": "創世記 6〜9章より"
+   "src": "創世記 6〜9章より",
+   "cap_en": [
+    "God keeps His promises.",
+    "He will keep His promises to you, too."
+   ],
+   "big_en": "God keeps His promises."
   }
  ],
- "title": "ノアの方舟"
+ "title": "ノアの方舟",
+ "title_en": "Noah's Ark"
 }

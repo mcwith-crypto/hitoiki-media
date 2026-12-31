@@ -1,0 +1,359 @@
+{
+ "voice": "jm_kumo",
+ "talk": 1.1,
+ "endq": "次は、どの聖書のお話が見たい？",
+ "slug": "meiga05_lazarus",
+ "label": "名画で見る聖書 #5",
+ "title": "ラザロの復活",
+ "title_en": "The Raising of Lazarus",
+ "hook": "死んで4日。\nもう、おそい？",
+ "art": {
+  "art/laz_west.jpg": {
+   "box": [
+    0.01,
+    0.01,
+    0.99,
+    0.99
+   ],
+   "color": true
+  },
+  "art/laz_castig.jpg": {
+   "box": [
+    0.01,
+    0.02,
+    0.99,
+    0.96
+   ]
+  },
+  "art/laz_remb_large.jpg": {
+   "box": [
+    0.03,
+    0.02,
+    0.97,
+    0.98
+   ]
+  },
+  "art/laz_remb_small.jpg": {
+   "box": [
+    0.04,
+    0.03,
+    0.96,
+    0.97
+   ]
+  },
+  "art/laz_martha.jpg": {
+   "box": [
+    0.01,
+    0.01,
+    0.99,
+    0.99
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "k": "s1",
+   "img": "art/laz_martha.jpg",
+   "cam": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.55,
+     0.55,
+     0.85
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "イエスさまには、マルタとマリヤ、そしてラザロという、仲のいい友だちがいた。"
+   ],
+   "cap": [
+    "イエスさまには、仲のいい友だちがいた。\nマルタ、マリヤ、ラザロ。"
+   ],
+   "cap_en": [
+    "Jesus had dear friends: Martha, Mary, and Lazarus."
+   ]
+  },
+  {
+   "k": "s2",
+   "img": "art/laz_martha.jpg",
+   "cam": [
+    [
+     0.6,
+     0.62,
+     0.72
+    ],
+    [
+     0.6,
+     0.65,
+     0.56
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "ある日、ラザロが重い病気になった。",
+    "姉妹たちは、イエスさまに知らせを送った。"
+   ],
+   "cap": [
+    "ある日、ラザロが\n重い病気になった。",
+    "姉妹たちは、イエスさまに\n知らせを送った。"
+   ],
+   "cap_en": [
+    "One day, Lazarus became very ill.",
+    "His sisters sent word to Jesus."
+   ]
+  },
+  {
+   "k": "s3",
+   "img": "art/laz_castig.jpg",
+   "cam": [
+    [
+     0.3,
+     0.55,
+     1.0
+    ],
+    [
+     0.3,
+     0.6,
+     0.85
+    ]
+   ],
+   "light": [
+    540,
+    700,
+    900,
+    0.15
+   ],
+   "voice": [
+    "でも、イエスさまが着いたとき、",
+    "ラザロはもう、死んで、よっかたっていた。"
+   ],
+   "cap": [
+    "でも、イエスさまが着いたとき、",
+    "ラザロはもう、\n死んで4日たっていた。"
+   ],
+   "cap_en": [
+    "But when Jesus arrived,",
+    "Lazarus had already been dead for four days."
+   ]
+  },
+  {
+   "k": "s4",
+   "img": "art/laz_martha.jpg",
+   "cam": [
+    [
+     0.3,
+     0.45,
+     0.85
+    ],
+    [
+     0.28,
+     0.4,
+     0.62
+    ]
+   ],
+   "light": [
+    540,
+    600,
+    850,
+    0.25
+   ],
+   "voice": [
+    "マリヤは泣いた。まわりの人も、泣いていた。",
+    "そしてイエスさまも、涙を流した。"
+   ],
+   "cap": [
+    "マリヤは泣いた。\nまわりの人も泣いていた。",
+    "そしてイエスさまも、\n涙を流した。"
+   ],
+   "cap_en": [
+    "Mary wept. Everyone around her was weeping.",
+    "And Jesus wept, too."
+   ]
+  },
+  {
+   "k": "s5",
+   "img": "art/laz_remb_large.jpg",
+   "cam": [
+    [
+     0.5,
+     0.5,
+     1.0
+    ],
+    [
+     0.4,
+     0.45,
+     0.8
+    ]
+   ],
+   "light": [
+    400,
+    500,
+    800,
+    0.3
+   ],
+   "voice": [
+    "イエスさまは、墓の前に立って、言った。",
+    "石を、とりのけなさい。"
+   ],
+   "cap": [
+    "イエスさまは、墓の前に立って\n言った。",
+    "「石をとりのけなさい」"
+   ],
+   "cap_en": [
+    "Jesus stood before the tomb and said,",
+    "\"Take away the stone.\""
+   ]
+  },
+  {
+   "k": "s6",
+   "img": "art/laz_castig.jpg",
+   "cam": [
+    [
+     0.78,
+     0.45,
+     1.0
+    ],
+    [
+     0.76,
+     0.42,
+     0.75
+    ]
+   ],
+   "light": [
+    800,
+    500,
+    900,
+    0.35
+   ],
+   "voice": [
+    "そして、大きな声でさけんだ。",
+    "ラザロよ、出てきなさい。"
+   ],
+   "cap": [
+    "そして、大きな声でさけんだ。",
+    "「ラザロよ、出てきなさい」"
+   ],
+   "cap_en": [
+    "Then He called out in a loud voice,",
+    "\"Lazarus, come out!\""
+   ]
+  },
+  {
+   "k": "s7",
+   "img": "art/laz_west.jpg",
+   "cam": [
+    [
+     0.2,
+     0.55,
+     1.0
+    ],
+    [
+     0.22,
+     0.55,
+     0.8
+    ]
+   ],
+   "light": [
+    400,
+    600,
+    900,
+    0.3
+   ],
+   "voice": [
+    "すると、死んでいたラザロが、出てきた。"
+   ],
+   "cap": [
+    "すると、死んでいたラザロが\n出てきた。"
+   ],
+   "cap_en": [
+    "And the man who had died came out."
+   ]
+  },
+  {
+   "k": "s8",
+   "img": "art/laz_west.jpg",
+   "cam": [
+    [
+     0.62,
+     0.5,
+     1.0
+    ],
+    [
+     0.58,
+     0.5,
+     0.8
+    ]
+   ],
+   "light": [
+    600,
+    500,
+    900,
+    0.3
+   ],
+   "voice": [
+    "イエスさまは言った。",
+    "わたしは、よみがえりであり、いのちである。"
+   ],
+   "cap": [
+    "イエスさまは言った。",
+    "「わたしは、よみがえりであり、\nいのちである」"
+   ],
+   "cap_en": [
+    "Jesus said,",
+    "\"I am the resurrection and the life.\""
+   ]
+  },
+  {
+   "k": "s9",
+   "img": "art/laz_remb_small.jpg",
+   "cam": [
+    [
+     0.6,
+     0.35,
+     0.7
+    ],
+    [
+     0.6,
+     0.35,
+     0.5
+    ]
+   ],
+   "light": [
+    600,
+    600,
+    900,
+    0.4
+   ],
+   "voice": [
+    "もう、おそいと思う時も。",
+    "イエスさまにとっては、おそくない。"
+   ],
+   "cap": [
+    "もう、おそいと思う時も。",
+    "イエスさまにとっては、\nおそくない。"
+   ],
+   "cap_en": [
+    "Even when it feels too late,",
+    "for Jesus, it is never too late."
+   ],
+   "end": true,
+   "big": "もうおそい、と\n思う時も、\nおそくない。",
+   "big_en": "Even when it feels too late, it is not too late for Him.",
+   "src": "ヨハネによる福音書 11章より"
+  }
+ ]
+}

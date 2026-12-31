@@ -170,7 +170,7 @@
 | No. | 日時 | 内容 | ファイル | Buffer ID |
 |---|---|---|---|---|
 | M1 📤投稿ずみ | 12/31（木）17:01 ※足立さんの指示で前倒し（1/2 12:00の枠は空き） | #1 放蕩息子（ルカ15章） https://www.instagram.com/reel/Dhmv8dVpOMg/ | v2/meiga01_prodigal_t.mp4 | 6b35dee76fcef7f14c5887d3 |
-| M2 | 1/6（水）12:00 | #2 良きサマリヤ人（ルカ10章） | v2/meiga02_samaritan_t.mp4 | 6b35e7cebb0f54f22db028e3 |
-| M3 | 1/9（土）12:00 | #3 ノアの方舟（創世記6〜9章） | v2/meiga03_noah_t.mp4 | 6b35e7d25871fb99d5b03dd5 |
-| M4 | 1/12（火）12:00 | #4 水の上を歩く（マタイ14章） | v2/meiga04_walk_t.mp4 | 6b35e7d6bb0f54f22db02a82 |
+| M2 | 1/6（水）12:00 | #2 良きサマリヤ人（ルカ10章） | v2/meiga02_samaritan_en.mp4 | 6b35e7cebb0f54f22db028e3 |
+| M3 | 1/9（土）12:00 | #3 ノアの方舟（創世記6〜9章） | v2/meiga03_noah_en.mp4 | 6b35e7d25871fb99d5b03dd5 |
+| M4 | 1/12（火）12:00 | #4 水の上を歩く（マタイ14章） | v2/meiga04_walk_en.mp4 | 6b35e7d6bb0f54f22db02a82 |
 ※M2〜M4は下書き（予約枠10件がいっぱいのため）。枠が空いたら日付の早い順に予約へ。絵の出典は tools/meiga/art_src/SOURCES.md

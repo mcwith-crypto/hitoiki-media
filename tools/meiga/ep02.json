@@ -75,6 +75,9 @@
    ],
    "cap": [
     "ある人が、\nひとりで山道を旅していた。"
+   ],
+   "cap_en": [
+    "A man was traveling alone on a mountain road."
    ]
   },
   {
@@ -105,6 +108,10 @@
    "cap": [
     "そこへ強盗があらわれた。",
     "ひどくなぐられ、\n道に倒れたまま動けなくなった。"
+   ],
+   "cap_en": [
+    "Suddenly, robbers attacked him.",
+    "He was beaten and left lying on the road."
    ]
   },
   {
@@ -135,6 +142,10 @@
    "cap": [
     "神殿につかえる人が\n通りかかった。",
     "でも見ないふりをして、\n反対側を通っていった。"
+   ],
+   "cap_en": [
+    "A man who served in the temple came by.",
+    "But he looked away and passed on the other side."
    ]
   },
   {
@@ -163,6 +174,9 @@
    ],
    "cap": [
     "次に来た人も、\n同じように通りすぎた。"
+   ],
+   "cap_en": [
+    "The next man passed by, too."
    ]
   },
   {
@@ -193,6 +207,10 @@
    "cap": [
     "最後に通りかかったのは、",
     "ユダヤ人と仲の悪い\nサマリヤ人だった。"
+   ],
+   "cap_en": [
+    "The last one to come along",
+    "was a Samaritan, an enemy of the Jews."
    ]
   },
   {
@@ -223,6 +241,10 @@
    "cap": [
     "彼はかわいそうに思って、\nそばに行き、",
     "傷の手当てをした。"
+   ],
+   "cap_en": [
+    "He felt compassion and went to him,",
+    "and bandaged his wounds."
    ]
   },
   {
@@ -251,6 +273,9 @@
    ],
    "cap": [
     "自分のロバに乗せて、\n宿屋まで連れていった。"
+   ],
+   "cap_en": [
+    "He put him on his own donkey and took him to an inn."
    ]
   },
   {
@@ -281,6 +306,10 @@
    "cap": [
     "宿屋の主人にお金をわたして、\n言った。",
     "「この人をよろしく。\n足りなければ、帰りにはらいます」"
+   ],
+   "cap_en": [
+    "He paid the innkeeper and said,",
+    "\"Take care of him. If it costs more, I'll repay you.\""
    ]
   },
   {
@@ -314,8 +343,14 @@
    ],
    "end": true,
    "big": "倒れている\nあなたを、見すごさない\n方がいる。",
-   "src": "ルカによる福音書 10章より"
+   "src": "ルカによる福音書 10章より",
+   "cap_en": [
+    "\"Go and do likewise.\"",
+    "Jesus came to rescue us when we had fallen."
+   ],
+   "big_en": "Someone will not pass you by."
   }
  ],
- "title": "良きサマリヤ人"
+ "title": "良きサマリヤ人",
+ "title_en": "The Good Samaritan"
 }

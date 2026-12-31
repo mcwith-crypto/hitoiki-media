@@ -73,10 +73,12 @@ def post(fr, f, light, flick=True):
     d.rectangle((0, 0, W, 110), fill=(0, 0, 0, 255)); d.rectangle((0, H-110, W, H), fill=(0, 0, 0, 255))
     return im
 
-def text(im, lines, alpha, y=1430, size=62, sub=None):
+def text(im, lines, alpha, y=1430, size=62, sub=None, en=None):
     if alpha <= 0: return im
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     fnt = ImageFont.truetype(SERIF, size, index=0)
+    while size > 40 and max(d.textlength(ln, font=fnt) for ln in lines) > W - 70:   # 横にはみ出す行は字を小さく
+        size -= 2; fnt = ImageFont.truetype(SERIF, size, index=0)
     yy = y
     for ln in lines:
         tw = d.textlength(ln, font=fnt)
@@ -85,6 +87,13 @@ def text(im, lines, alpha, y=1430, size=62, sub=None):
     if sub:
         f2 = ImageFont.truetype(SERIF, 34, index=0); tw = d.textlength(sub, font=f2)
         d.text(((W-tw)/2, yy+18), sub, font=f2, fill=(232, 200, 140, int(230*alpha)))
+    if en:
+        import textwrap
+        f3 = ImageFont.truetype(SERIF, 38, index=0); yy += 6
+        for ln in textwrap.wrap(en, 40):
+            tw = d.textlength(ln, font=f3)
+            d.text(((W-tw)/2, yy), ln, font=f3, fill=(240, 218, 176, int(245*alpha)), stroke_width=3, stroke_fill=(10, 6, 3, int(215*alpha)))
+            yy += 50
     sh = lay.filter(ImageFilter.GaussianBlur(10)); sh2 = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh2.putalpha(sh.getchannel("A").point(lambda v: int(v*0.7)))
     im = im.convert("RGBA"); im.alpha_composite(sh2); im.alpha_composite(lay)
     return im.convert("RGB")

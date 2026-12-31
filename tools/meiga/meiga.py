@@ -69,6 +69,9 @@ def title_card(im, t):
     d.text(((W-tw)/2, cy-50), ttl, font=f2, fill=(255, 246, 228, int(255*a)), stroke_width=4, stroke_fill=(10, 6, 3, int(220*a)))
     y2 = cy-50+size+34
     d.line(((W-tw)/2, y2, (W+tw)/2, y2), fill=(214, 176, 110, int(230*a)), width=3)
+    if EP.get("title_en"):
+        f3 = ImageFont.truetype(SERIF, 42, index=0); te = EP["title_en"]; tw2 = d.textlength(te, font=f3)
+        d.text(((W-tw2)/2, y2+18), te, font=f3, fill=(240, 218, 176, int(245*a)), stroke_width=3, stroke_fill=(10, 6, 3, int(210*a)))
     im = im.convert("RGBA"); im.alpha_composite(lay); return im.convert("RGB")
 
 def bar(im, p):
@@ -84,6 +87,11 @@ def endcard(im, t, s):
         tw = d.textlength(ln, font=f); d.text(((W-tw)/2, yy), ln, font=f, fill=(255, 240, 214, int(255*a))); yy += 112
     f2 = ImageFont.truetype(SERIF, 36, index=0); tw = d.textlength(s["src"], font=f2)
     d.text(((W-tw)/2, yy+30), s["src"], font=f2, fill=(220, 186, 126, int(240*a)))
+    if s.get("big_en"):
+        import textwrap
+        fe = ImageFont.truetype(SERIF, 38, index=0); ye = yy + 100
+        for ln in textwrap.wrap(s["big_en"], 36):
+            tw = d.textlength(ln, font=fe); d.text(((W-tw)/2, ye), ln, font=fe, fill=(236, 212, 168, int(235*a))); ye += 50
     f3 = ImageFont.truetype(SANS, 40, index=0)
     for k, ln in enumerate(["保存して、また見てね", "ひといき聖書"]):
         tw = d.textlength(ln, font=f3); d.text(((W-tw)/2, 1300+k*80), ln, font=f3, fill=(214, 176, 110, int(255*a)))
@@ -101,7 +109,8 @@ def caption_for(s, T, t):
     start = 0.15 if idx == 0 else marks[0] + 0.2
     end = marks[-1] + 0.6 if not s.get("end") else s.get("end_at", 99)
     a = min(1, max(0, (t-start)/0.35)) * min(1, max(0, (end - t)/0.3)) if idx == len(s["cap"])-1 else min(1, max(0, (t-start)/0.35)) * min(1, max(0, (marks[0]+0.2-t)/0.2))
-    return s["cap"][idx].split("\n"), a
+    en = (s.get("cap_en") or [None]*len(s["cap"]))[idx]
+    return s["cap"][idx].split("\n"), a, en
 
 def render():
     TM = json.load(open("timing.json")); sc = EP["scenes"]
@@ -133,9 +142,9 @@ def render():
         if k == 0 and EP.get("hook"): im = hook(im, EP["hook"], t)
         if s.get("end"): im = endcard(im, t, s)
         if k == 0: im = title_card(im, t)
-        lines, a = caption_for(s, T, t)
+        lines, a, en = caption_for(s, T, t)
         if k == 0 and EP.get("title") and t < 3.0: a = 0
-        if a > 0: im = text(im, lines, a, y=1440 - (len(lines)-1)*40)
+        if a > 0: im = text(im, lines, a, y=1440 - (len(lines)-1)*40 - (60 if en else 0), en=en)
         label(im, EP["label"]); bar(im, tg/total)
         return im
     return frame, nfr, sc
